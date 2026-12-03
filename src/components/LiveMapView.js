@@ -188,10 +188,80 @@ function buildMapHtml(initialCenter, stops) {
       // Coridor Unda Verde (~400m)
       L.polyline([[INT2.lat, INT2.lon], [INT1.lat, INT1.lon]], {
         color: '#38bdf8',
-        weight: 3,
-        opacity: 0.55,
-        dashArray: '8 8'
+        weight: 2.5,
+        opacity: 0.35,
+        dashArray: '6 8'
       }).addTo(map);
+
+      // Segmentele reale ale drumurilor de acces pentru cele 2 intersectii
+      const ARM_ROADS = {
+        int1: [
+          // Faza 1: Est (Str. Nicolae Iorga)
+          [[46.54672, 24.56958], [46.54663, 24.56928], [INT1.lat, INT1.lon]],
+          // Faza 2: Sud (Str. Al. Papiu Ilarian)
+          [[46.54580, 24.56925], [46.54614, 24.56898], [INT1.lat, INT1.lon]],
+          // Faza 3: Vest (Str. Revolutiei)
+          [[46.54620, 24.56796], [46.54628, 24.56824], [INT1.lat, INT1.lon]],
+          // Faza 4: Nord (Str. Bernady Gyorgy)
+          [[46.54725, 24.56865], [46.54686, 24.56869], [INT1.lat, INT1.lon]]
+        ],
+        int2: [
+          // Faza 1: Est (Piata Trandafirilor dinspre INT1)
+          [[46.54621, 24.56465], [46.54625, 24.56420], [INT2.lat, INT2.lon]],
+          // Faza 2: Sud (Str. Revolutiei)
+          [[46.54573, 24.56338], [46.54594, 24.56367], [46.54615, 24.56379], [INT2.lat, INT2.lon]],
+          // Faza 3: Vest (Ax Principal Piata Trandafirilor)
+          [[46.54690, 24.56246], [46.54666, 24.56299], [46.54652, 24.56338], [INT2.lat, INT2.lon]]
+        ]
+      };
+
+      function createRoadLayers(coordsList) {
+        return coordsList.map(function (coords) {
+          const halo = L.polyline(coords, {
+            color: '#ef4444',
+            weight: 12,
+            opacity: 0,
+            lineCap: 'round',
+            lineJoin: 'round',
+            interactive: false
+          }).addTo(map);
+          const core = L.polyline(coords, {
+            color: '#ef4444',
+            weight: 4,
+            opacity: 0.35,
+            lineCap: 'round',
+            lineJoin: 'round',
+            interactive: false
+          }).addTo(map);
+          return { halo: halo, core: core };
+        });
+      }
+
+      const roadLayers = {
+        int1: createRoadLayers(ARM_ROADS.int1),
+        int2: createRoadLayers(ARM_ROADS.int2)
+      };
+
+      function updateRoadSignals(intId, sig) {
+        const layers = roadLayers[intId];
+        if (!layers || !sig) return;
+        const activeIdx = sig.activePhaseIndex;
+        const state = sig.signalState;
+
+        for (let i = 0; i < layers.length; i++) {
+          const isTarget = i === activeIdx && state !== 'ALL_RED';
+          if (isTarget && state === 'GREEN') {
+            layers[i].halo.setStyle({ color: '#22c55e', weight: 15, opacity: 0.32 });
+            layers[i].core.setStyle({ color: '#22c55e', weight: 7, opacity: 0.95 });
+          } else if (isTarget && state === 'YELLOW') {
+            layers[i].halo.setStyle({ color: '#f59e0b', weight: 13, opacity: 0.28 });
+            layers[i].core.setStyle({ color: '#f59e0b', weight: 6, opacity: 0.92 });
+          } else {
+            layers[i].halo.setStyle({ opacity: 0 });
+            layers[i].core.setStyle({ color: '#ef4444', weight: 4, opacity: 0.32 });
+          }
+        }
+      }
 
       // Statii GTFS
       STOPS.forEach(function (st) {
@@ -393,6 +463,7 @@ function buildMapHtml(initialCenter, stops) {
                 iconAnchor: [75, 22],
                 html: makeIntHtml('INT 1', msg.int1)
               }));
+              updateRoadSignals('int1', msg.int1);
             }
             if (msg.int2) {
               int2Marker.setIcon(L.divIcon({
@@ -401,6 +472,7 @@ function buildMapHtml(initialCenter, stops) {
                 iconAnchor: [75, 22],
                 html: makeIntHtml('INT 2', msg.int2)
               }));
+              updateRoadSignals('int2', msg.int2);
             }
             if (Array.isArray(msg.buses)) {
               updateBuses(msg.buses);
@@ -504,11 +576,13 @@ export default function LiveMapView({
       type: 'UPDATE_STATE',
       int1: {
         signalState: sim.int1State?.signalState,
+        activePhaseIndex: sim.int1State?.activePhaseIndex,
         timeRemainingInState: sim.int1State?.timeRemainingInState,
         branchName: sim.int1State?.activePhase?.branchName,
       },
       int2: {
         signalState: sim.int2State?.signalState,
+        activePhaseIndex: sim.int2State?.activePhaseIndex,
         timeRemainingInState: sim.int2State?.timeRemainingInState,
         branchName: sim.int2State?.activePhase?.branchName,
       },
@@ -518,9 +592,11 @@ export default function LiveMapView({
     mapReady,
     sim?.simTime,
     sim?.int1State?.signalState,
+    sim?.int1State?.activePhaseIndex,
     sim?.int1State?.timeRemainingInState,
     sim?.int1State?.activePhase?.branchName,
     sim?.int2State?.signalState,
+    sim?.int2State?.activePhaseIndex,
     sim?.int2State?.timeRemainingInState,
     sim?.int2State?.activePhase?.branchName,
     busSync?.lastFetchMs,
