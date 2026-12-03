@@ -90,9 +90,25 @@ function buildMapHtml(initialCenter, stops) {
     }
 
     .int-marker {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      pointer-events: auto;
+    }
+    .int-center-dot {
+      width: 14px;
+      height: 14px;
+      margin: 2px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+    }
+    .int-float-box {
+      position: absolute;
+      left: 18px;
+      top: -34px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       pointer-events: auto;
     }
     .int-pill {
@@ -101,8 +117,8 @@ function buildMapHtml(initialCenter, stops) {
       gap: 5px;
       background: rgba(15, 23, 42, 0.94);
       border: 2px solid #22c55e;
-      border-radius: 12px;
-      padding: 4px 8px;
+      border-radius: 10px;
+      padding: 3px 7px;
       color: #f8fafc;
       font-size: 11px;
       font-weight: 800;
@@ -110,14 +126,14 @@ function buildMapHtml(initialCenter, stops) {
       box-shadow: 0 3px 10px rgba(0,0,0,0.55);
     }
     .int-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
     .int-sub {
       margin-top: 2px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #cbd5e1;
       font-size: 9px;
       font-weight: 600;
@@ -197,27 +213,27 @@ function buildMapHtml(initialCenter, stops) {
       const ARM_ROADS = {
         int1: [
           // Faza 1: Est (Str. Nicolae Iorga)
-          [[46.54672, 24.56958], [46.54663, 24.56928], [INT1.lat, INT1.lon]],
+          { phaseIndex: 0, coords: [[46.54684, 24.56995], [46.54663, 24.56928], [INT1.lat, INT1.lon]] },
           // Faza 2: Sud (Str. Al. Papiu Ilarian)
-          [[46.54580, 24.56925], [46.54614, 24.56898], [INT1.lat, INT1.lon]],
-          // Faza 3: Vest (Str. Revolutiei)
-          [[46.54620, 24.56796], [46.54628, 24.56824], [INT1.lat, INT1.lon]],
-          // Faza 4: Nord (Str. Bernady Gyorgy)
-          [[46.54725, 24.56865], [46.54686, 24.56869], [INT1.lat, INT1.lon]]
+          { phaseIndex: 1, coords: [[46.54565, 24.56938], [46.54614, 24.56898], [INT1.lat, INT1.lon]] },
+          // Faza 3: Vest (Str. Bernady Gyorgy / Revolutiei)
+          { phaseIndex: 2, coords: [[46.54616, 24.56775], [46.54628, 24.56824], [INT1.lat, INT1.lon]] }
         ],
         int2: [
           // Faza 1: Est (Piata Trandafirilor dinspre INT1)
-          [[46.54621, 24.56465], [46.54625, 24.56420], [INT2.lat, INT2.lon]],
+          { phaseIndex: 0, coords: [[46.54621, 24.56471], [46.54625, 24.56420], [INT2.lat, INT2.lon]] },
           // Faza 2: Sud (Str. Revolutiei)
-          [[46.54573, 24.56338], [46.54594, 24.56367], [46.54615, 24.56379], [INT2.lat, INT2.lon]],
+          { phaseIndex: 1, coords: [[46.54573, 24.56338], [46.54594, 24.56367], [46.54615, 24.56379], [INT2.lat, INT2.lon]] },
           // Faza 3: Vest (Ax Principal Piata Trandafirilor)
-          [[46.54690, 24.56246], [46.54666, 24.56299], [46.54652, 24.56338], [INT2.lat, INT2.lon]]
+          { phaseIndex: 2, coords: [[46.54690, 24.56246], [46.54681, 24.56277], [46.54654, 24.56341], [INT2.lat, INT2.lon]] },
+          // Ramificatia 4: Nord (Str. Revolutiei Nord / sens unic iesire - fara faza verde de intrare)
+          { phaseIndex: -1, coords: [[46.54742, 24.56410], [46.54697, 24.56374], [46.54654, 24.56341], [INT2.lat, INT2.lon]] }
         ]
       };
 
-      function createRoadLayers(coordsList) {
-        return coordsList.map(function (coords) {
-          const halo = L.polyline(coords, {
+      function createRoadLayers(armList) {
+        return armList.map(function (arm) {
+          const halo = L.polyline(arm.coords, {
             color: '#ef4444',
             weight: 12,
             opacity: 0,
@@ -225,7 +241,7 @@ function buildMapHtml(initialCenter, stops) {
             lineJoin: 'round',
             interactive: false
           }).addTo(map);
-          const core = L.polyline(coords, {
+          const core = L.polyline(arm.coords, {
             color: '#ef4444',
             weight: 4,
             opacity: 0.35,
@@ -233,7 +249,7 @@ function buildMapHtml(initialCenter, stops) {
             lineJoin: 'round',
             interactive: false
           }).addTo(map);
-          return { halo: halo, core: core };
+          return { phaseIndex: arm.phaseIndex, halo: halo, core: core };
         });
       }
 
@@ -249,7 +265,7 @@ function buildMapHtml(initialCenter, stops) {
         const state = sig.signalState;
 
         for (let i = 0; i < layers.length; i++) {
-          const isTarget = i === activeIdx && state !== 'ALL_RED';
+          const isTarget = layers[i].phaseIndex === activeIdx && state !== 'ALL_RED';
           if (isTarget && state === 'GREEN') {
             layers[i].halo.setStyle({ color: '#22c55e', weight: 15, opacity: 0.32 });
             layers[i].core.setStyle({ color: '#22c55e', weight: 7, opacity: 0.95 });
@@ -285,7 +301,7 @@ function buildMapHtml(initialCenter, stops) {
         }
       }
 
-      // Markere intersectii live
+      // Markere intersectii live (punct fix in centru + eticheta lateral-sus ca sa nu acopere drumurile)
       function makeIntHtml(label, sig) {
         const state = sig ? sig.signalState : 'RED';
         const color = state === 'GREEN' ? '#22c55e' : state === 'YELLOW' ? '#f59e0b' : '#ef4444';
@@ -294,18 +310,21 @@ function buildMapHtml(initialCenter, stops) {
         const phase = sig && sig.branchName ? sig.branchName : '';
         return (
           '<div class="int-marker">' +
-            '<div class="int-pill" style="border-color:' + color + '">' +
-              '<span class="int-dot" style="background:' + color + '; box-shadow:0 0 8px ' + color + '"></span>' +
-              '<span>' + label + ': ' + stateText + ' ' + rem + 's</span>' +
+            '<div class="int-center-dot" style="background:' + color + '; box-shadow:0 0 10px ' + color + '"></div>' +
+            '<div class="int-float-box">' +
+              '<div class="int-pill" style="border-color:' + color + '">' +
+                '<span class="int-dot" style="background:' + color + '"></span>' +
+                '<span>' + label + ': ' + stateText + ' ' + rem + 's</span>' +
+              '</div>' +
+              (phase ? '<div class="int-sub">' + phase + '</div>' : '') +
             '</div>' +
-            (phase ? '<div class="int-sub">' + phase + '</div>' : '') +
           '</div>'
         );
       }
 
       const int1Marker = L.marker([INT1.lat, INT1.lon], {
         zIndexOffset: 900,
-        icon: L.divIcon({ className: '', iconSize: [150, 44], iconAnchor: [75, 22], html: makeIntHtml('INT 1', null) })
+        icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: makeIntHtml('INT 1', null) })
       }).addTo(map);
       int1Marker.on('click', function () {
         sendToApp({ type: 'SELECT_INTERSECTION', intId: 'int1' });
@@ -313,7 +332,7 @@ function buildMapHtml(initialCenter, stops) {
 
       const int2Marker = L.marker([INT2.lat, INT2.lon], {
         zIndexOffset: 900,
-        icon: L.divIcon({ className: '', iconSize: [150, 44], iconAnchor: [75, 22], html: makeIntHtml('INT 2', null) })
+        icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: makeIntHtml('INT 2', null) })
       }).addTo(map);
       int2Marker.on('click', function () {
         sendToApp({ type: 'SELECT_INTERSECTION', intId: 'int2' });
@@ -459,8 +478,8 @@ function buildMapHtml(initialCenter, stops) {
             if (msg.int1) {
               int1Marker.setIcon(L.divIcon({
                 className: '',
-                iconSize: [150, 44],
-                iconAnchor: [75, 22],
+                iconSize: [18, 18],
+                iconAnchor: [9, 9],
                 html: makeIntHtml('INT 1', msg.int1)
               }));
               updateRoadSignals('int1', msg.int1);
@@ -468,8 +487,8 @@ function buildMapHtml(initialCenter, stops) {
             if (msg.int2) {
               int2Marker.setIcon(L.divIcon({
                 className: '',
-                iconSize: [150, 44],
-                iconAnchor: [75, 22],
+                iconSize: [18, 18],
+                iconAnchor: [9, 9],
                 html: makeIntHtml('INT 2', msg.int2)
               }));
               updateRoadSignals('int2', msg.int2);
