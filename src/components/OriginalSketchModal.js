@@ -31,8 +31,8 @@ export default function OriginalSketchModal({ visible, onClose, intersectionId }
             </View>
             <Text style={styles.headerSub}>
               {isInt1
-                ? 'Coordonate: 46°32\'47.3"N 24°34\'07.4"E'
-                : 'Coordonate: 46°32\'47.1"N 24°33\'48.9"E'}
+                ? 'Coordonate: 46°32\'47.1"N 24°33\'48.9"E'
+                : 'Coordonate: 46°32\'47.3"N 24°34\'07.4"E'}
             </Text>
           </View>
           <TouchableOpacity style={styles.closeBtn} onPress={onClose}>

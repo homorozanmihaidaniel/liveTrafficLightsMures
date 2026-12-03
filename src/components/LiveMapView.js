@@ -211,23 +211,25 @@ function buildMapHtml(initialCenter, stops) {
 
       // Segmentele reale ale drumurilor de acces pentru cele 2 intersectii
       const ARM_ROADS = {
+        // INT 1 (4 faze): Piata Trandafirilor - Str. Revolutiei (Catedrala)
         int1: [
-          // Faza 1: Est (Str. Nicolae Iorga)
-          { phaseIndex: 0, coords: [[46.54684, 24.56995], [46.54663, 24.56928], [INT1.lat, INT1.lon]] },
-          // Faza 2: Sud (Str. Al. Papiu Ilarian)
-          { phaseIndex: 1, coords: [[46.54565, 24.56938], [46.54614, 24.56898], [INT1.lat, INT1.lon]] },
-          // Faza 3: Vest (Str. Bernady Gyorgy / Revolutiei)
-          { phaseIndex: 2, coords: [[46.54616, 24.56775], [46.54628, 24.56824], [INT1.lat, INT1.lon]] }
+          // Faza 1: Est (dinspre INT 2)
+          { phaseIndex: 0, coords: [[46.54621, 24.56471], [46.54625, 24.56420], [INT1.lat, INT1.lon]] },
+          // Faza 2: Sud (Catedrala / Piata Trandafirilor Sud)
+          { phaseIndex: 1, coords: [[46.54573, 24.56338], [46.54594, 24.56367], [46.54615, 24.56379], [INT1.lat, INT1.lon]] },
+          // Faza 3: Vest (Piata Trandafirilor / Evidenta Populatiei)
+          { phaseIndex: 2, coords: [[46.54690, 24.56246], [46.54681, 24.56277], [46.54654, 24.56341], [INT1.lat, INT1.lon]] },
+          // Faza 4: Nord (Str. Revolutiei Nord)
+          { phaseIndex: 3, coords: [[46.54742, 24.56410], [46.54697, 24.56374], [46.54654, 24.56341], [INT1.lat, INT1.lon]] }
         ],
+        // INT 2 (3 faze): Bernady Gyorgy - Papiu Ilarian - N. Iorga (fara drum de plecare din Nord / parcare Petru Maior)
         int2: [
-          // Faza 1: Est (Piata Trandafirilor dinspre INT1)
-          { phaseIndex: 0, coords: [[46.54621, 24.56471], [46.54625, 24.56420], [INT2.lat, INT2.lon]] },
-          // Faza 2: Sud (Str. Revolutiei)
-          { phaseIndex: 1, coords: [[46.54573, 24.56338], [46.54594, 24.56367], [46.54615, 24.56379], [INT2.lat, INT2.lon]] },
-          // Faza 3: Vest (Ax Principal Piata Trandafirilor)
-          { phaseIndex: 2, coords: [[46.54690, 24.56246], [46.54681, 24.56277], [46.54654, 24.56341], [INT2.lat, INT2.lon]] },
-          // Ramificatia 4: Nord (Str. Revolutiei Nord / sens unic iesire - fara faza verde de intrare)
-          { phaseIndex: -1, coords: [[46.54742, 24.56410], [46.54697, 24.56374], [46.54654, 24.56341], [INT2.lat, INT2.lon]] }
+          // Faza 1: Est (Str. Nicolae Iorga)
+          { phaseIndex: 0, coords: [[46.54684, 24.56995], [46.54663, 24.56928], [INT2.lat, INT2.lon]] },
+          // Faza 2: Sud (Str. Al. Papiu Ilarian)
+          { phaseIndex: 1, coords: [[46.54565, 24.56938], [46.54614, 24.56898], [INT2.lat, INT2.lon]] },
+          // Faza 3: Vest (Str. Bernady Gyorgy)
+          { phaseIndex: 2, coords: [[46.54616, 24.56775], [46.54628, 24.56824], [INT2.lat, INT2.lon]] }
         ]
       };
 

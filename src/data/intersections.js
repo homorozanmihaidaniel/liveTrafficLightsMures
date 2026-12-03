@@ -4,11 +4,11 @@
 export const INTERSECTIONS = [
   {
     id: 'int1',
-    name: 'Intersecția 1: Bernády György - Papiu Ilarian',
+    name: 'Intersecția 1: Piața Trandafirilor - Revoluției',
     shortName: 'Intersecția 1',
-    coordinates: "46°32'47.3\"N 24°34'07.4\"E",
-    lat: 46.546472,
-    lon: 24.568722,
+    coordinates: "46°32'47.1\"N 24°33'48.9\"E",
+    lat: 46.546417,
+    lon: 24.563583,
     defaultYellowDuration: 5,
     description: '4 direcții de acces (Nord, Sud, Est, Vest) • Ciclu 140s (2m 20s)',
     branches: [
@@ -62,11 +62,11 @@ export const INTERSECTIONS = [
   },
   {
     id: 'int2',
-    name: 'Intersecția 2: Piața Trandafirilor - Revoluției',
+    name: 'Intersecția 2: Bernády György - Papiu Ilarian',
     shortName: 'Intersecția 2',
-    coordinates: "46°32'47.1\"N 24°33'48.9\"E",
-    lat: 46.546417,
-    lon: 24.563583,
+    coordinates: "46°32'47.3\"N 24°34'07.4\"E",
+    lat: 46.546472,
+    lon: 24.568722,
     defaultYellowDuration: 5,
     description: '3 faze de circulație • Faza principală Vest are 45s • Ciclu 90s (1m 30s)',
     branches: [
