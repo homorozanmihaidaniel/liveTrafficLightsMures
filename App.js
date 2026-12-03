@@ -21,10 +21,12 @@ import {
   Sliders,
   Waypoints,
   Activity,
+  Map as MapIcon,
 } from 'lucide-react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { formatMinutesSeconds } from './src/utils/formatters';
 import { useTrafficSimulation } from './src/hooks/useTrafficSimulation';
+import { useBusTrafficSync } from './src/hooks/useBusTrafficSync';
 import { INTERSECTIONS } from './src/data/intersections';
 import { INT1_GEOMETRY } from './src/data/intersection1Geometry';
 import { INT2_GEOMETRY } from './src/data/intersection2Geometry';
@@ -32,19 +34,22 @@ import IntersectionVisualizer from './src/components/IntersectionVisualizer';
 import CoordinatedView from './src/components/CoordinatedView';
 import OriginalSketchModal from './src/components/OriginalSketchModal';
 import RealTimeCalibrationCard from './src/components/RealTimeCalibrationCard';
+import LiveBusSyncCard from './src/components/LiveBusSyncCard';
+import LiveMapView from './src/components/LiveMapView';
 
 export default function App() {
-  // Selector la început între cele 2 intersecții și Unda Verde
+  // Selector la început între cele 2 intersecții, Unda Verde și Harta Live
   const [selectedIntersection, setSelectedIntersection] = useState(() => {
     if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location.hash) {
       const h = window.location.hash.replace('#', '').split('?')[0];
-      if (['int1', 'int2', 'coordinated'].includes(h)) return h;
+      if (['int1', 'int2', 'coordinated', 'livemap'].includes(h)) return h;
     }
     return 'int1';
   });
 
   const [sketchModalVisible, setSketchModalVisible] = useState(false);
   const sim = useTrafficSimulation();
+  const busSync = useBusTrafficSync(sim);
 
   const {
     // Mod ceas & Timp telefon
@@ -254,20 +259,51 @@ export default function App() {
           <Waves
             size={13}
             color={selectedIntersection === 'coordinated' ? '#ffffff' : '#94a3b8'}
-            style={{ marginRight: 5 }}
+            style={{ marginRight: 4 }}
           />
           <Text
             style={[
               styles.selectorTabText,
               selectedIntersection === 'coordinated' && styles.selectorTabTextActive,
             ]}
+            numberOfLines={1}
           >
-            Undă Verde (φ)
+            Undă φ
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.selectorTab,
+            selectedIntersection === 'livemap' && styles.selectorTabActive,
+          ]}
+          onPress={() => setSelectedIntersection('livemap')}
+        >
+          <MapIcon
+            size={13}
+            color={selectedIntersection === 'livemap' ? '#ffffff' : '#94a3b8'}
+            style={{ marginRight: 4 }}
+          />
+          <Text
+            style={[
+              styles.selectorTabText,
+              selectedIntersection === 'livemap' && styles.selectorTabTextActive,
+            ]}
+            numberOfLines={1}
+          >
+            Hartă Live
           </Text>
         </TouchableOpacity>
       </View>
 
       {/* Conținut Ecran */}
+      {selectedIntersection === 'livemap' ? (
+        <LiveMapView
+          sim={sim}
+          busSync={busSync}
+          onSelectIntersection={setSelectedIntersection}
+        />
+      ) : (
       <ScrollView
         style={styles.mainScroll}
         contentContainerStyle={styles.mainContent}
@@ -283,6 +319,13 @@ export default function App() {
               yellowDuration={int1Yellow}
               onUpdatePhaseDuration={updatePhaseDuration}
               onUpdateYellowDuration={updateYellowDuration}
+            />
+
+            {/* Reîmprospătare automată din autobuzele LIVE */}
+            <LiveBusSyncCard
+              intersection={INTERSECTIONS[0]}
+              isRealTime={isRealTime}
+              busSync={busSync}
             />
 
             {/* Card dedicat Sincronizare Live & Calibrare */}
@@ -400,6 +443,13 @@ export default function App() {
               onUpdateYellowDuration={updateYellowDuration}
             />
 
+            {/* Reîmprospătare automată din autobuzele LIVE */}
+            <LiveBusSyncCard
+              intersection={INTERSECTIONS[1]}
+              isRealTime={isRealTime}
+              busSync={busSync}
+            />
+
             {/* Card dedicat Sincronizare Live & Calibrare */}
             {isRealTime && (
               <RealTimeCalibrationCard
@@ -505,6 +555,7 @@ export default function App() {
         {/* Caz 3: Undă Verde (Coordonare ambele intersecții pe coridorul de 400m) */}
         {selectedIntersection === 'coordinated' && <CoordinatedView sim={sim} />}
       </ScrollView>
+      )}
 
       {/* Modal consultare schiță originală */}
       <OriginalSketchModal
@@ -665,11 +716,12 @@ const styles = StyleSheet.create({
   selectorTab: {
     flex: 1,
     flexDirection: 'row',
-    paddingVertical: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 4,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
-    marginHorizontal: 3,
+    marginHorizontal: 2,
     backgroundColor: '#1c2433',
   },
   selectorTabActive: {
@@ -677,7 +729,7 @@ const styles = StyleSheet.create({
   },
   selectorTabText: {
     color: '#94a3b8',
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '600',
   },
   selectorTabTextActive: {

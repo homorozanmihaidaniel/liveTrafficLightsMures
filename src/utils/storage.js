@@ -11,6 +11,7 @@ const STORAGE_KEYS = {
   INT2_YELLOW: '@semafor_int2_yellow',
   LAST_CALIB_TIME_INT1: '@semafor_calib_time_int1',
   LAST_CALIB_TIME_INT2: '@semafor_calib_time_int2',
+  BUS_AUTO_SYNC: '@semafor_bus_auto_sync',
 };
 
 export const Storage = {

@@ -289,6 +289,32 @@ export function useTrafficSimulation() {
     }
   }, []);
 
+  // Sincronizare automată din mișcarea autobuzelor LIVE
+  const applyBusAnchor = useCallback((intId, newAnchorMs, sourceLabel = 'Autobuz GPS') => {
+    if (!Number.isFinite(newAnchorMs)) return;
+    const now = Date.now();
+    const nowStr = new Date(now).toLocaleTimeString('ro-RO', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const calibLabel = `${sourceLabel} (${nowStr})`;
+
+    if (intId === 'int1') {
+      setAnchorInt1(newAnchorMs);
+      setLastCalibTimeInt1(calibLabel);
+      setLiveSecInt1((now - newAnchorMs) / 1000);
+      Storage.setItem(Storage.KEYS.ANCHOR_INT1, newAnchorMs);
+      Storage.setItem(Storage.KEYS.LAST_CALIB_TIME_INT1, calibLabel);
+    } else {
+      setAnchorInt2(newAnchorMs);
+      setLastCalibTimeInt2(calibLabel);
+      setLiveSecInt2((now - newAnchorMs) / 1000);
+      Storage.setItem(Storage.KEYS.ANCHOR_INT2, newAnchorMs);
+      Storage.setItem(Storage.KEYS.LAST_CALIB_TIME_INT2, calibLabel);
+    }
+  }, []);
+
   // Resetare calibrare la referința implicită (miezul nopții 00:00:00)
   const resetCalibration = useCallback(
     (intId) => {
@@ -482,10 +508,13 @@ export function useTrafficSimulation() {
     int2State,
 
     // Calibrare & Sincronizare la fața locului
+    anchorInt1,
+    anchorInt2,
     lastCalibTimeInt1,
     lastCalibTimeInt2,
     calibratePhaseNow,
     fineTuneOffset,
+    applyBusAnchor,
     resetCalibration,
 
     // Setteri & Acțiuni simulare manuală
