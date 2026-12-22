@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "osm_26003932",
+    "name": "Bulevardul 1 Decembrie 1918 × Strada Gheorghe Doja",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Strada Gheorghe Doja"
+    ],
+    "lat": 46.53987,
+    "lon": 24.55858,
+    "osmNodeIds": [
+      26003932,
+      1048507708,
+      7787008291
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_26003944",
+    "name": "Bulevardul 1 Decembrie 1918 × Strada Budai Nagy Antal",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Strada Budai Nagy Antal"
+    ],
+    "lat": 46.538803,
+    "lon": 24.566121,
+    "osmNodeIds": [
+      26003944
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_26003945",
+    "name": "Bulevardul 1 Decembrie 1918 × Strada Ștefan cel Mare",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Strada Ștefan cel Mare"
+    ],
+    "lat": 46.538762,
+    "lon": 24.567369,
+    "osmNodeIds": [
+      26003945
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_31060049",
+    "name": "Strada Gheorghe Doja × Strada Rampei",
+    "streets": [
+      "Strada Gheorghe Doja",
+      "Strada Rampei"
+    ],
+    "lat": 46.519878,
+    "lon": 24.527206,
+    "osmNodeIds": [
+      31060049,
+      12117022058
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_248584005",
+    "name": "Strada Secerei × Strada Tudor Vladimirescu",
+    "streets": [
+      "Strada Secerei",
+      "Strada Tudor Vladimirescu"
+    ],
+    "lat": 46.536472,
+    "lon": 24.571749,
+    "osmNodeIds": [
+      248584005,
+      14078587452
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_266192950",
+    "name": "Semafor — Strada Budiului",
+    "streets": [
+      "Strada Budiului"
+    ],
+    "lat": 46.514455,
+    "lon": 24.562554,
+    "osmNodeIds": [
+      266192950
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1030134123",
+    "name": "Bulevardul 1848 × Strada Crinului × Strada Gheorghe Doja",
+    "streets": [
+      "Bulevardul 1848",
+      "Strada Crinului",
+      "Strada Gheorghe Doja",
+      "Strada Rodnei"
+    ],
+    "lat": 46.537344,
+    "lon": 24.557635,
+    "osmNodeIds": [
+      1030134123,
+      1787989461,
+      2063111997,
+      7786805243,
+      12165830500,
+      12165894301
+    ],
+    "osmNodeCount": 6,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1048475231",
+    "name": "Piața Victoriei × Strada Cuza Vodă",
+    "streets": [
+      "Piața Victoriei",
+      "Strada Cuza Vodă"
+    ],
+    "lat": 46.540397,
+    "lon": 24.557812,
+    "osmNodeIds": [
+      1048475231,
+      1987125075
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1529341601",
+    "name": "Semafor — Strada Revoluției",
+    "streets": [
+      "Strada Revoluției"
+    ],
+    "lat": 46.5474,
+    "lon": 24.564038,
+    "osmNodeIds": [
+      1529341601,
+      12115713485
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1529341608",
+    "name": "Piața Mărășești × Piața Republicii × Strada Revoluției",
+    "streets": [
+      "Piața Mărășești",
+      "Piața Republicii",
+      "Strada Revoluției"
+    ],
+    "lat": 46.551204,
+    "lon": 24.565519,
+    "osmNodeIds": [
+      1529341608,
+      12115773453
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1529463684",
+    "name": "Semafor — Strada Cuza Vodă",
+    "streets": [
+      "Strada Cuza Vodă"
+    ],
+    "lat": 46.546637,
+    "lon": 24.55432,
+    "osmNodeIds": [
+      1529463684,
+      9891161009
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1543880508",
+    "name": "Bulevardul 22 Decembrie 1989 × Strada Căpâlna × Strada Nordului",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989",
+      "Strada Căpâlna",
+      "Strada Nordului",
+      "Strada Petki Dávid"
+    ],
+    "lat": 46.566492,
+    "lon": 24.589289,
+    "osmNodeIds": [
+      1543880508
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1926122468",
+    "name": "Semafor — Strada Gheorghe Doja",
+    "streets": [
+      "Strada Gheorghe Doja"
+    ],
+    "lat": 46.512224,
+    "lon": 24.511869,
+    "osmNodeIds": [
+      1926122468,
+      3620495488
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1987125068",
+    "name": "Semafor — Piața Trandafirilor",
+    "streets": [
+      "Piața Trandafirilor"
+    ],
+    "lat": 46.544542,
+    "lon": 24.561203,
+    "osmNodeIds": [
+      1987125068,
+      12116861261,
+      12116861264
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1987125073",
+    "name": "Semafor — Strada Cuza Vodă",
+    "streets": [
+      "Strada Cuza Vodă"
+    ],
+    "lat": 46.540972,
+    "lon": 24.555792,
+    "osmNodeIds": [
+      1987125073,
+      9891161005
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1990675313",
+    "name": "Piața Trandafirilor × Strada Călărașilor × Strada Revoluției",
+    "streets": [
+      "Piața Trandafirilor",
+      "Strada Călărașilor",
+      "Strada Revoluției"
+    ],
+    "lat": 46.546462,
+    "lon": 24.563508,
+    "osmNodeIds": [
+      1990675313,
+      3213149814,
+      9357268550,
+      12115713489,
+      12116861269
+    ],
+    "osmNodeCount": 5,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_1990956823",
+    "name": "Strada Gheorghe Doja × Strada Hunedoara",
+    "streets": [
+      "Strada Gheorghe Doja",
+      "Strada Hunedoara"
+    ],
+    "lat": 46.522142,
+    "lon": 24.531954,
+    "osmNodeIds": [
+      1990956823,
+      7707577169,
+      7807506018
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_2320115756",
+    "name": "Semafor — Bulevardul Pandurilor",
+    "streets": [
+      "Bulevardul Pandurilor"
+    ],
+    "lat": 46.53302,
+    "lon": 24.575606,
+    "osmNodeIds": [
+      2320115756,
+      12119050908
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_2497875738",
+    "name": "Strada Alexandru Papiu Ilarian × Strada Bernády György × Strada Mihai Viteazul",
+    "streets": [
+      "Strada Alexandru Papiu Ilarian",
+      "Strada Bernády György",
+      "Strada Mihai Viteazul",
+      "Strada Nicolae Iorga"
+    ],
+    "lat": 46.546435,
+    "lon": 24.568702,
+    "osmNodeIds": [
+      2497875738
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_3620518099",
+    "name": "Bulevardul 1 Decembrie 1918 × Bulevardul Pandurilor × Strada Înfrățirii",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Bulevardul Pandurilor",
+      "Strada Înfrățirii"
+    ],
+    "lat": 46.535123,
+    "lon": 24.583394,
+    "osmNodeIds": [
+      3620518099,
+      3620518101,
+      3620518103,
+      3620518104
+    ],
+    "osmNodeCount": 4,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_7707831253",
+    "name": "Strada Dorobanților × Strada Liviu Rebreanu × Strada Madách Imre",
+    "streets": [
+      "Strada Dorobanților",
+      "Strada Liviu Rebreanu",
+      "Strada Madách Imre"
+    ],
+    "lat": 46.536743,
+    "lon": 24.553006,
+    "osmNodeIds": [
+      7707831253,
+      11332057290,
+      12132269526,
+      12163443415
+    ],
+    "osmNodeCount": 4,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_9891161011",
+    "name": "Semafor — Strada Cutezanței",
+    "streets": [
+      "Strada Cutezanței"
+    ],
+    "lat": 46.538893,
+    "lon": 24.587086,
+    "osmNodeIds": [
+      9891161011,
+      9891161012
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_10689182494",
+    "name": "Semafor — Bulevardul 22 Decembrie 1989",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989"
+    ],
+    "lat": 46.564012,
+    "lon": 24.58527,
+    "osmNodeIds": [
+      10689182494,
+      10689182495,
+      10689182496
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12116782776",
+    "name": "Semafor — Strada Voinicenilor",
+    "streets": [
+      "Strada Voinicenilor"
+    ],
+    "lat": 46.563597,
+    "lon": 24.547849,
+    "osmNodeIds": [
+      12116782776,
+      12116782777
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12116861259",
+    "name": "Semafor — Piața Trandafirilor",
+    "streets": [
+      "Piața Trandafirilor"
+    ],
+    "lat": 46.545925,
+    "lon": 24.562557,
+    "osmNodeIds": [
+      12116861259
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12116861262",
+    "name": "Semafor — Piața Trandafirilor",
+    "streets": [
+      "Piața Trandafirilor"
+    ],
+    "lat": 46.543226,
+    "lon": 24.558763,
+    "osmNodeIds": [
+      12116861262,
+      12116861263
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12116861268",
+    "name": "Semafor — Piața Trandafirilor",
+    "streets": [
+      "Piața Trandafirilor"
+    ],
+    "lat": 46.545489,
+    "lon": 24.563011,
+    "osmNodeIds": [
+      12116861268
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12116870878",
+    "name": "Piața Petőfi Sándor × Strada Avram Iancu",
+    "streets": [
+      "Piața Petőfi Sándor",
+      "Strada Avram Iancu"
+    ],
+    "lat": 46.546262,
+    "lon": 24.564896,
+    "osmNodeIds": [
+      12116870878,
+      12116870879,
+      12592948286
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12161662804",
+    "name": "Semafor — Strada Înfrățirii",
+    "streets": [
+      "Strada Înfrățirii"
+    ],
+    "lat": 46.536008,
+    "lon": 24.584272,
+    "osmNodeIds": [
+      12161662804,
+      12161662805
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12163144067",
+    "name": "Semafor — Strada Gheorghe Marinescu",
+    "streets": [
+      "Strada Gheorghe Marinescu"
+    ],
+    "lat": 46.559372,
+    "lon": 24.581378,
+    "osmNodeIds": [
+      12163144067,
+      12163144068
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12163144069",
+    "name": "Semafor — Strada Gheorghe Marinescu",
+    "streets": [
+      "Strada Gheorghe Marinescu"
+    ],
+    "lat": 46.555347,
+    "lon": 24.579846,
+    "osmNodeIds": [
+      12163144069,
+      12163144070
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12163144072",
+    "name": "Semafor — Strada Gheorghe Marinescu",
+    "streets": [
+      "Strada Gheorghe Marinescu"
+    ],
+    "lat": 46.55387,
+    "lon": 24.578057,
+    "osmNodeIds": [
+      12163144072,
+      12163144073
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12163522399",
+    "name": "Semafor — Strada Decebal",
+    "streets": [
+      "Strada Decebal"
+    ],
+    "lat": 46.558943,
+    "lon": 24.546549,
+    "osmNodeIds": [
+      12163522399
+    ],
+    "osmNodeCount": 1,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12175657478",
+    "name": "Semafor — Strada Călărașilor",
+    "streets": [
+      "Strada Călărașilor"
+    ],
+    "lat": 46.551504,
+    "lon": 24.554233,
+    "osmNodeIds": [
+      12175657478,
+      12175657479
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12175657486",
+    "name": "Semafor — Strada Călărașilor",
+    "streets": [
+      "Strada Călărașilor"
+    ],
+    "lat": 46.547423,
+    "lon": 24.561007,
+    "osmNodeIds": [
+      12175657486,
+      12175657487
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12176742931",
+    "name": "Semafor — Strada Budai Nagy Antal",
+    "streets": [
+      "Strada Budai Nagy Antal"
+    ],
+    "lat": 46.536558,
+    "lon": 24.565827,
+    "osmNodeIds": [
+      12176742931,
+      12176742932
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12176863399",
+    "name": "Strada Bega × Strada Gheorghe Doja",
+    "streets": [
+      "Strada Bega",
+      "Strada Gheorghe Doja"
+    ],
+    "lat": 46.525996,
+    "lon": 24.539734,
+    "osmNodeIds": [
+      12176863399,
+      12176863400,
+      12176868501
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590702510",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.539303,
+    "lon": 24.562208,
+    "osmNodeIds": [
+      12590702510,
+      12590702511
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590702518",
+    "name": "Bulevardul 1 Decembrie 1918 × Strada Alexandru Papiu Ilarian",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Strada Alexandru Papiu Ilarian"
+    ],
+    "lat": 46.539094,
+    "lon": 24.576816,
+    "osmNodeIds": [
+      12590702518,
+      12590702568,
+      14078587460
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590702529",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.534054,
+    "lon": 24.585783,
+    "osmNodeIds": [
+      12590702529,
+      12590702530
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590702556",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.530748,
+    "lon": 24.594902,
+    "osmNodeIds": [
+      12590702556,
+      12590702557
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590938652",
+    "name": "Semafor — Bulevardul 22 Decembrie 1989",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989"
+    ],
+    "lat": 46.554485,
+    "lon": 24.569744,
+    "osmNodeIds": [
+      12590938652,
+      12590938653
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590938658",
+    "name": "Semafor — Bulevardul 22 Decembrie 1989",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989"
+    ],
+    "lat": 46.555906,
+    "lon": 24.572153,
+    "osmNodeIds": [
+      12590938658,
+      12590938659
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590938663",
+    "name": "Semafor — Bulevardul 22 Decembrie 1989",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989"
+    ],
+    "lat": 46.557527,
+    "lon": 24.575324,
+    "osmNodeIds": [
+      12590938663,
+      12590938664
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12590938668",
+    "name": "Semafor — Bulevardul 22 Decembrie 1989",
+    "streets": [
+      "Bulevardul 22 Decembrie 1989"
+    ],
+    "lat": 46.559119,
+    "lon": 24.577483,
+    "osmNodeIds": [
+      12590938668,
+      12590938669
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12592901329",
+    "name": "Semafor — Strada Alexandru Papiu Ilarian",
+    "streets": [
+      "Strada Alexandru Papiu Ilarian"
+    ],
+    "lat": 46.540833,
+    "lon": 24.573488,
+    "osmNodeIds": [
+      12592901329,
+      12592901330
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_12592901338",
+    "name": "Semafor — Strada Negoiului",
+    "streets": [
+      "Strada Negoiului"
+    ],
+    "lat": 46.539622,
+    "lon": 24.576262,
+    "osmNodeIds": [
+      12592901338,
+      12592901339
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587446",
+    "name": "Semafor — Strada Iuliu Maniu",
+    "streets": [
+      "Strada Iuliu Maniu"
+    ],
+    "lat": 46.541268,
+    "lon": 24.555062,
+    "osmNodeIds": [
+      14078587446,
+      14078587448
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587453",
+    "name": "Semafor — Strada Secerei",
+    "streets": [
+      "Strada Secerei"
+    ],
+    "lat": 46.538377,
+    "lon": 24.571243,
+    "osmNodeIds": [
+      14078587453,
+      14078587454
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587458",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.538779,
+    "lon": 24.571958,
+    "osmNodeIds": [
+      14078587458,
+      14078587459
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587461",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.536398,
+    "lon": 24.581537,
+    "osmNodeIds": [
+      14078587461,
+      14078587462
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587463",
+    "name": "Semafor — Bulevardul 1 Decembrie 1918",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918"
+    ],
+    "lat": 46.537921,
+    "lon": 24.579644,
+    "osmNodeIds": [
+      14078587463,
+      14078587464
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587465",
+    "name": "Bulevardul 1 Decembrie 1918 × Strada Sârguinței",
+    "streets": [
+      "Bulevardul 1 Decembrie 1918",
+      "Strada Sârguinței"
+    ],
+    "lat": 46.53336,
+    "lon": 24.587752,
+    "osmNodeIds": [
+      14078587465,
+      14078587466,
+      14078587467
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587468",
+    "name": "Semafor — Strada Livezeni",
+    "streets": [
+      "Strada Livezeni"
+    ],
+    "lat": 46.533444,
+    "lon": 24.58954,
+    "osmNodeIds": [
+      14078587468,
+      14078587469
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587470",
+    "name": "Semafor — Strada Livezeni",
+    "streets": [
+      "Strada Livezeni"
+    ],
+    "lat": 46.535124,
+    "lon": 24.593964,
+    "osmNodeIds": [
+      14078587470,
+      14078587471
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587472",
+    "name": "Semafor — Strada Livezeni",
+    "streets": [
+      "Strada Livezeni"
+    ],
+    "lat": 46.535727,
+    "lon": 24.595937,
+    "osmNodeIds": [
+      14078587472,
+      14078587473
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587474",
+    "name": "Semafor — Strada Livezeni",
+    "streets": [
+      "Strada Livezeni"
+    ],
+    "lat": 46.53633,
+    "lon": 24.597863,
+    "osmNodeIds": [
+      14078587474,
+      14078587475
+    ],
+    "osmNodeCount": 2,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  },
+  {
+    "id": "osm_14078587476",
+    "name": "Strada Între Movile × Strada Livezeni",
+    "streets": [
+      "Strada Între Movile",
+      "Strada Livezeni"
+    ],
+    "lat": 46.539349,
+    "lon": 24.605533,
+    "osmNodeIds": [
+      14078587476,
+      14078587477,
+      14078587478
+    ],
+    "osmNodeCount": 3,
+    "isPedestrianOnly": false,
+    "source": "osm",
+    "refCycleSec": null,
+    "refNote": null
+  }
+]

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semafor Calibrator — Târgu Mureș (Autobuze GPS)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" id="liveDot"></span>
+      <div>
+        <h1>Semafor Calibrator · Târgu Mureș</h1>
+        <p class="subtitle" id="statusLine">Se conectează la colectorul local...</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="select-wrap" title="Fereastra de timp analizată pentru estimarea ciclului T">
+        <span>Fereastră:</span>
+        <select id="windowSelect">
+          <option value="1">Ultima 1h</option>
+          <option value="3">Ultimele 3h</option>
+          <option value="6" selected>Ultimele 6h</option>
+          <option value="24">Ultimele 24h</option>
+          <option value="0">Tot istoricul</option>
+        </select>
+      </label>
+
+      <button class="btn btn-ghost" id="btnToggleTheme" title="Comută harta între stil Întunecat și Zi">
+        Hartă Zi/Noapte
+      </button>
+      <button class="btn btn-ghost" id="btnToggleStops" title="Afișează/ascunde stațiile GTFS excluse automat">
+        Stații GTFS
+      </button>
+      <button class="btn btn-ghost" id="btnAddMode" title="Click oriunde pe hartă pentru a adăuga un semafor">
+        + Adaugă semafor
+      </button>
+      <button class="btn btn-ghost" id="btnRefreshOsm" title="Reîncarcă semafoarele OSM și stațiile GTFS">
+        Reîncarcă OSM
+      </button>
+      <button class="btn btn-primary" id="btnExport">
+        Export JSON
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Stânga: Lista semafoarelor din oraș -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Caută stradă sau intersecție..."
+        />
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all">Toate</button>
+          <button class="pill" data-filter="active">Cu date</button>
+          <button class="pill" data-filter="calibrated">Calibrate</button>
+          <button class="pill" data-filter="reference">Referință</button>
+        </div>
+        <div class="stats-strip" id="statsStrip"></div>
+      </div>
+
+      <div class="signal-list" id="signalList"></div>
+    </aside>
+
+    <!-- Centru: Harta live Târgu Mureș -->
+    <section class="map-section">
+      <div id="addBanner" class="add-banner hidden">
+        <span>Click oriunde pe hartă pentru a plasa un semafor nou de monitorizat</span>
+        <button class="btn btn-xs btn-ghost" id="btnCancelAdd">Anulează</button>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="map-legend">
+        <span><i class="dot dot-calibrated"></i> Bandă / Semafor Verde</span>
+        <span><i class="dot dot-collecting"></i> Galben / Colectează</span>
+        <span><i class="dot" style="background:#ef4444"></i> Bandă Roșu</span>
+        <span><i class="dot dot-preliminary"></i> Preliminar</span>
+        <span><i class="bus-swatch"></i> Autobuz GPS</span>
+      </div>
+
+      <div class="ticker-bar" id="tickerBar">
+        <span class="ticker-label">LIVE FEED:</span>
+        <span class="ticker-text" id="tickerText">Se așteaptă treceri de autobuze prin semafoare...</span>
+      </div>
+    </section>
+
+    <!-- Dreapta: Inspector semafor selectat -->
+    <aside class="inspector" id="inspector">
+      <div class="empty-inspector" id="emptyInspector">
+        <div class="empty-icon">🚦</div>
+        <h2>Alege un semafor</h2>
+        <p>
+          Dă click pe orice semafor de pe hartă sau din listă pentru a vedea
+          estimarea automată a ciclului <strong>T</strong>, spectrul de periodicitate
+          și ceasul circular al fazelor Verde / Roșu.
+        </p>
+        <p class="hint">
+          Lasă fereastra terminalului deschisă pe laptop: colectorul adună date
+          continuu la 3 secunde chiar dacă închizi browserul.
+        </p>
+      </div>
+
+      <div class="inspector-content hidden" id="inspectorContent">
+        <div class="insp-header">
+          <div>
+            <div class="insp-badges" id="inspBadges"></div>
+            <h2 id="inspTitle">—</h2>
+            <p class="insp-coords" id="inspCoords">—</p>
+          </div>
+          <div class="insp-actions">
+            <button class="btn btn-xs btn-ghost" id="btnEditSignal" title="Redenumește sau setează ciclu de referință">Editează</button>
+            <button class="btn btn-xs btn-ghost" id="btnResetSignal" title="Șterge evenimentele colectate pentru acest semafor">Reset</button>
+            <button class="btn btn-xs btn-danger hidden" id="btnDeleteSignal">Șterge</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Ciclu estimat (T)</span>
+            <strong class="kpi-val" id="kpiCycle">—</strong>
+            <span class="kpi-sub" id="kpiCycleSub">încă colectează</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Încredere</span>
+            <strong class="kpi-val" id="kpiConf">0%</strong>
+            <span class="kpi-sub" id="kpiStatus">idle</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Evenimente</span>
+            <strong class="kpi-val" id="kpiEvents">0</strong>
+            <span class="kpi-sub" id="kpiBreakdown">0 start · 0 V · 0 R</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Top candidați T</span>
+            <strong class="kpi-val kpi-val-sm" id="kpiCandidates">—</strong>
+            <span class="kpi-sub" id="kpiZScore">Z-score: —</span>
+          </div>
+        </div>
+
+        <!-- Ceas circular 0..T -->
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <h3>Ceas circular ciclu [0 .. T]</h3>
+            <select id="approachSelect" class="mini-select"></select>
+          </div>
+          <div class="clock-wrap">
+            <canvas id="clockCanvas" width="320" height="230"></canvas>
+          </div>
+          <div class="clock-legend">
+            <span><i class="mk mk-qr"></i> Start verde (QUEUE_RELEASE)</span>
+            <span><i class="mk mk-cg"></i> Trecere verde</span>
+            <span><i class="mk mk-sr"></i> Oprit la roșu</span>
+          </div>
+        </div>
+
+        <!-- Spectru periodicitate T=40..180s -->
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <h3>Spectru periodicitate (T = 40s .. 180s)</h3>
+            <span class="panel-note">vârful = ciclul cel mai probabil</span>
+          </div>
+          <canvas id="spectrumCanvas" width="356" height="125"></canvas>
+        </div>
+
+        <!-- Grafic evoluție eroare -->
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <h3>Grafic eroare (evoluție în timp)</h3>
+            <span class="trend-pill trend-neutral" id="errorTrendBadge">—</span>
+          </div>
+          <div class="error-chart-wrap">
+            <canvas id="errorCanvas" width="356" height="145"></canvas>
+            <div id="errorTooltip" class="chart-tooltip hidden"></div>
+          </div>
+          <div class="clock-legend" id="errorLegend"></div>
+        </div>
+
+        <!-- Direcții detectate automat -->
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <h3>Direcții detectate din autobuze</h3>
+            <span class="panel-note">fazele estimate live</span>
+          </div>
+          <div id="approachesList" class="approaches-list"></div>
+        </div>
+
+        <!-- Ultimele evenimente -->
+        <div class="panel-box">
+          <div class="panel-box-head">
+            <h3>Ultimele evenimente înregistrate</h3>
+          </div>
+          <div id="eventsTable" class="events-table"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal simplu pentru adăugare / editare semafor -->
+  <div class="modal-backdrop hidden" id="signalModal">
+    <div class="modal">
+      <h3 id="modalTitle">Adaugă semafor</h3>
+      <form id="modalForm">
+        <label class="field">
+          <span>Nume intersecție / semafor</span>
+          <input type="text" id="modalName" required placeholder="ex. Bd. Pandurilor × Str. Cutezanței" />
+        </label>
+        <label class="field">
+          <span>Ciclu de referință cunoscut (opțional, secunde — doar pentru verificare)</span>
+          <input type="number" id="modalRefT" min="30" max="240" placeholder="ex. 90 sau lasă gol" />
+        </label>
+        <p class="modal-coords" id="modalCoordsText"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnModalCancel">Anulează</button>
+          <button type="submit" class="btn btn-primary">Salvează</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="/app.js"></script>
+</body>
+</html>

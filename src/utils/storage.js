@@ -12,6 +12,9 @@ const STORAGE_KEYS = {
   LAST_CALIB_TIME_INT1: '@semafor_calib_time_int1',
   LAST_CALIB_TIME_INT2: '@semafor_calib_time_int2',
   BUS_AUTO_SYNC: '@semafor_bus_auto_sync',
+  CITY_SIGNAL_EVENTS: '@semafor_city_events_v1',
+  CALIBRATOR_URL: '@semafor_calibrator_url',
+  LAST_CALIBRATOR_SYNC: '@semafor_last_calibrator_sync',
 };
 
 export const Storage = {

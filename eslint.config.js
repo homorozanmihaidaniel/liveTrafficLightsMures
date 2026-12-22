@@ -5,6 +5,24 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    ignores: ['dist/*', 'calibrator/data/*'],
+  },
+  {
+    files: ['calibrator/**/*.js'],
+    languageOptions: {
+      globals: {
+        Buffer: 'readonly',
+        __dirname: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['calibrator/public/**/*.js'],
+    languageOptions: {
+      globals: {
+        L: 'readonly',
+      },
+    },
   },
 ]);

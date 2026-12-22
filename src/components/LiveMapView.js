@@ -5,6 +5,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   Platform,
+  TextInput,
+  FlatList,
+  Modal,
+  ScrollView,
 } from 'react-native';
 import {
   Map as MapIcon,
@@ -14,17 +18,27 @@ import {
   RefreshCw,
   AlertTriangle,
   Navigation,
+  List,
+  Search,
+  RotateCcw,
+  X,
+  MapPin,
+  Download,
+  CheckCircle2,
 } from 'lucide-react-native';
 import { INTERSECTIONS } from '../data/intersections';
 import { INTERSECTION_COORDS, NEARBY_BUS_STOPS } from '../data/busStops';
+import { CITY_SIGNALS } from '../data/citySignals';
+import { computeLiveApproachState } from '../utils/cityCycleEstimator';
 
 const NativeWebView =
   Platform.OS !== 'web' ? require('react-native-webview').WebView : null;
 
-function buildMapHtml(initialCenter, stops) {
+function buildMapHtml(initialCenter, stops, initialCitySignals) {
   const stopsJson = JSON.stringify(stops);
   const int1Coords = JSON.stringify(INTERSECTION_COORDS.int1);
   const int2Coords = JSON.stringify(INTERSECTION_COORDS.int2);
+  const citySignalsJson = JSON.stringify(initialCitySignals);
 
   return `<!DOCTYPE html>
 <html lang="ro">
@@ -156,6 +170,22 @@ function buildMapHtml(initialCenter, stops) {
       justify-content: center;
       box-shadow: 0 1px 4px rgba(0,0,0,0.5);
     }
+
+    .city-sig-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 9.5px;
+      color: #0b1120;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    }
+    .city-sig-marker.selected {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 4px rgba(56,189,248,0.45), 0 3px 10px rgba(0,0,0,0.65);
+    }
   </style>
 </head>
 <body>
@@ -166,6 +196,7 @@ function buildMapHtml(initialCenter, stops) {
       const STOPS = ${stopsJson};
       const INT1 = ${int1Coords};
       const INT2 = ${int2Coords};
+      const INITIAL_CITY_SIGNALS = ${citySignalsJson};
 
       const map = L.map('map', {
         zoomControl: true,
@@ -343,6 +374,135 @@ function buildMapHtml(initialCenter, stops) {
       // Stocare autobuze cu interpolare lina
       const busStore = new Map();
 
+      // Celelalte semafoare din oraș (fără desen custom — doar markere + linii drepte simple când au date)
+      const cityRoadLayer = L.layerGroup().addTo(map);
+      const citySignalLayer = L.layerGroup().addTo(map);
+      const cityMarkers = new Map();
+      const cityRoadEntries = new Map();
+      let selectedCitySignalId = null;
+
+      function cityStatusColor(status) {
+        if (status === 'calibrated') return '#22c55e';
+        if (status === 'preliminary') return '#38bdf8';
+        if (status === 'collecting') return '#f59e0b';
+        return '#64748b';
+      }
+
+      function offsetLatLon(lat, lon, bearingDeg, distMeters) {
+        const rad = (bearingDeg * Math.PI) / 180;
+        const dLat = (Math.cos(rad) * distMeters) / 111320;
+        const dLon = (Math.sin(rad) * distMeters) / (111320 * Math.cos((lat * Math.PI) / 180));
+        return [lat + dLat, lon + dLon];
+      }
+
+      function buildSimpleApproachCoords(sig, headingDeg) {
+        const upstream = (headingDeg + 180) % 360;
+        const rightSide = (headingDeg + 90) % 360;
+        const stop = offsetLatLon(sig.lat, sig.lon, rightSide, 3.2);
+        const endPt = offsetLatLon(stop[0], stop[1], upstream, 5);
+        const startPt = offsetLatLon(stop[0], stop[1], upstream, 45);
+        return [startPt, endPt];
+      }
+
+      function computeCityLiveState(T, greenStartSec, greenDurationSec, nowMs) {
+        if (!T || T <= 0 || greenStartSec === null || greenDurationSec === null) return 'LEARNING';
+        const cyclePos = (((nowMs / 1000) % T) + T) % T;
+        const elapsed = (((cyclePos - greenStartSec) % T) + T) % T;
+        const yellowSec = Math.min(4, Math.max(2, Math.round(greenDurationSec * 0.12)));
+        if (elapsed < Math.max(1, greenDurationSec - yellowSec)) return 'GREEN';
+        if (elapsed < greenDurationSec) return 'YELLOW';
+        return 'RED';
+      }
+
+      function applyCityRoadStyle(entry, nowMs) {
+        const meta = entry.meta;
+        const st = computeCityLiveState(meta.bestT, meta.greenStartSec, meta.greenDurationSec, nowMs);
+        if (st === 'GREEN') {
+          entry.core.setStyle({ color: '#22c55e', weight: 4.5, opacity: 0.9, dashArray: null });
+        } else if (st === 'YELLOW') {
+          entry.core.setStyle({ color: '#f59e0b', weight: 4, opacity: 0.85, dashArray: null });
+        } else if (st === 'RED') {
+          entry.core.setStyle({ color: '#ef4444', weight: 3.5, opacity: 0.55, dashArray: null });
+        } else {
+          entry.core.setStyle({ color: '#38bdf8', weight: 2.5, opacity: 0.45, dashArray: '4 6' });
+        }
+      }
+
+      function updateCitySignals(signals) {
+        if (!Array.isArray(signals)) return;
+        const seenRoads = new Set();
+        const nowMs = Date.now();
+
+        for (let i = 0; i < signals.length; i++) {
+          const sig = signals[i];
+          const est = sig.estimate || {};
+          const status = est.status || 'idle';
+          const color = cityStatusColor(status);
+          const label = est.bestT ? (est.bestT + 's') : '';
+          const isSel = sig.id === selectedCitySignalId;
+          const w = label ? Math.max(28, label.length * 7 + 10) : 13;
+          const h = label ? 19 : 13;
+          const html = '<div class="city-sig-marker ' + (isSel ? 'selected' : '') + '" style="width:' + w + 'px;height:' + h + 'px;background:' + color + '">' + label + '</div>';
+
+          let marker = cityMarkers.get(sig.id);
+          if (!marker) {
+            marker = L.marker([sig.lat, sig.lon], {
+              zIndexOffset: isSel ? 720 : est.bestT ? 420 : 120,
+              icon: L.divIcon({ className: '', iconSize: [w, h], iconAnchor: [w / 2, h / 2], html: html })
+            }).addTo(citySignalLayer);
+            marker.on('click', (function (id) {
+              return function () {
+                selectedCitySignalId = id;
+                sendToApp({ type: 'SELECT_CITY_SIGNAL', signalId: id });
+              };
+            })(sig.id));
+            cityMarkers.set(sig.id, marker);
+          } else {
+            marker.setIcon(L.divIcon({ className: '', iconSize: [w, h], iconAnchor: [w / 2, h / 2], html: html }));
+            marker.setZIndexOffset(isSel ? 720 : est.bestT ? 420 : 120);
+          }
+
+          const apps = est.approaches || [];
+          for (let j = 0; j < apps.length; j++) {
+            const app = apps[j];
+            if (typeof app.headingDeg !== 'number') continue;
+            const rKey = sig.id + '_' + app.id;
+            seenRoads.add(rKey);
+            const coords = buildSimpleApproachCoords(sig, app.headingDeg);
+            const meta = {
+              bestT: est.bestT,
+              greenStartSec: app.greenStartSec,
+              greenDurationSec: app.greenDurationSec
+            };
+            let entry = cityRoadEntries.get(rKey);
+            if (!entry) {
+              const core = L.polyline(coords, {
+                color: '#38bdf8',
+                weight: 3,
+                opacity: 0.45,
+                lineCap: 'round',
+                interactive: false
+              }).addTo(cityRoadLayer);
+              entry = { core: core, meta: meta };
+              cityRoadEntries.set(rKey, entry);
+            } else {
+              entry.core.setLatLngs(coords);
+              entry.meta = meta;
+            }
+            applyCityRoadStyle(entry, nowMs);
+          }
+        }
+
+        cityRoadEntries.forEach(function (entry, rKey) {
+          if (!seenRoads.has(rKey)) {
+            cityRoadLayer.removeLayer(entry.core);
+            cityRoadEntries.delete(rKey);
+          }
+        });
+      }
+
+      updateCitySignals(INITIAL_CITY_SIGNALS);
+
       function getStatusColor(status) {
         if (status === 'CROSSING_GREEN' || status === 'QUEUE_RELEASE' || status === 'STOP_DEPARTURE') return '#22c55e';
         if (status === 'STOPPED_RED') return '#ef4444';
@@ -467,6 +627,9 @@ function buildMapHtml(initialCenter, stops) {
             item.marker.setLatLng([item.targetLat, item.targetLon]);
           }
         });
+        cityRoadEntries.forEach(function (entry) {
+          if (entry.meta.bestT) applyCityRoadStyle(entry, now);
+        });
         requestAnimationFrame(animateLoop);
       }
       requestAnimationFrame(animateLoop);
@@ -498,6 +661,12 @@ function buildMapHtml(initialCenter, stops) {
             if (Array.isArray(msg.buses)) {
               updateBuses(msg.buses);
             }
+            if (msg.selectedCitySignalId !== undefined) {
+              selectedCitySignalId = msg.selectedCitySignalId;
+            }
+            if (Array.isArray(msg.citySignals)) {
+              updateCitySignals(msg.citySignals);
+            }
           } else if (msg.type === 'FOCUS') {
             if (msg.target === 'both') {
               map.fitBounds([[INT2.lat - 0.0012, INT2.lon - 0.0018], [INT1.lat + 0.0012, INT1.lon + 0.0018]]);
@@ -507,6 +676,9 @@ function buildMapHtml(initialCenter, stops) {
               map.setView([INT2.lat, INT2.lon], 17, { animate: true });
             } else if (msg.target === 'city') {
               map.setView([46.5445, 24.562], 13, { animate: true });
+            } else if (msg.target === 'signal' && typeof msg.lat === 'number' && typeof msg.lon === 'number') {
+              selectedCitySignalId = msg.signalId || null;
+              map.setView([msg.lat, msg.lon], 17, { animate: true });
             }
           } else if (msg.type === 'THEME') {
             const mapEl = document.getElementById('map');
@@ -551,6 +723,14 @@ export default function LiveMapView({
   const [mapTheme, setMapTheme] = useState('dark');
   const [onlyCenterBuses, setOnlyCenterBuses] = useState(false);
   const [selectedBusId, setSelectedBusId] = useState(null);
+  const [selectedCitySignalId, setSelectedCitySignalId] = useState(null);
+  const [showSignalsList, setShowSignalsList] = useState(false);
+  const [signalSearch, setSignalSearch] = useState('');
+  const [signalFilter, setSignalFilter] = useState('all'); // 'all' | 'active' | 'calibrated'
+  const [liveNowMs, setLiveNowMs] = useState(() => Date.now());
+  const [syncModalVisible, setSyncModalVisible] = useState(false);
+  const [urlDraft, setUrlDraft] = useState('');
+  const [jsonPasteDraft, setJsonPasteDraft] = useState('');
 
   const mapHtml = useMemo(
     () =>
@@ -559,7 +739,8 @@ export default function LiveMapView({
           lat: (INTERSECTION_COORDS.int1.lat + INTERSECTION_COORDS.int2.lat) / 2,
           lon: (INTERSECTION_COORDS.int1.lon + INTERSECTION_COORDS.int2.lon) / 2,
         },
-        NEARBY_BUS_STOPS
+        NEARBY_BUS_STOPS,
+        CITY_SIGNALS
       ),
     []
   );
@@ -582,6 +763,42 @@ export default function LiveMapView({
       return dLat <= 0.0055 && dLon <= 0.008;
     });
   }, [busSync?.allLiveBuses, onlyCenterBuses]);
+
+  // Actualizare 1s pentru countdown-ul cardului semaforului selectat din oraș
+  useEffect(() => {
+    if (!selectedCitySignalId) return undefined;
+    const id = setInterval(() => setLiveNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [selectedCitySignalId]);
+
+  const citySignalsList = useMemo(
+    () => busSync?.citySignals || CITY_SIGNALS,
+    [busSync?.citySignals]
+  );
+
+  // Trimitem semafoarele din oraș către hartă doar când se schimbă estimările sau selecția
+  const lastCityPayloadRef = useRef({ signals: null, selId: null, ready: false });
+  useEffect(() => {
+    if (!mapReady) return;
+    const prev = lastCityPayloadRef.current;
+    if (
+      prev.ready &&
+      prev.signals === citySignalsList &&
+      prev.selId === selectedCitySignalId
+    ) {
+      return;
+    }
+    lastCityPayloadRef.current = {
+      ready: true,
+      signals: citySignalsList,
+      selId: selectedCitySignalId,
+    };
+    postToMap({
+      type: 'UPDATE_STATE',
+      selectedCitySignalId,
+      citySignals: citySignalsList,
+    });
+  }, [mapReady, citySignalsList, selectedCitySignalId, postToMap]);
 
   // Trimitem actualizări către hartă la fiecare 1s (sau imediat la fetch nou de autobuze)
   const lastSentSecRef = useRef(-1);
@@ -635,7 +852,11 @@ export default function LiveMapView({
         if (msg.type === 'MAP_READY') {
           setMapReady(true);
         } else if (msg.type === 'SELECT_BUS') {
+          setSelectedCitySignalId(null);
           setSelectedBusId(msg.vehicleId);
+        } else if (msg.type === 'SELECT_CITY_SIGNAL') {
+          setSelectedBusId(null);
+          setSelectedCitySignalId(msg.signalId);
         } else if (msg.type === 'SELECT_INTERSECTION' && onSelectIntersection) {
           onSelectIntersection(msg.intId);
         }
@@ -663,6 +884,45 @@ export default function LiveMapView({
     return (busSync?.allLiveBuses || []).find((b) => b.vehicleId === selectedBusId) || null;
   }, [selectedBusId, busSync?.allLiveBuses]);
 
+  const selectedCitySignal = useMemo(() => {
+    if (!selectedCitySignalId) return null;
+    return citySignalsList.find((s) => s.id === selectedCitySignalId) || null;
+  }, [selectedCitySignalId, citySignalsList]);
+
+  const filteredCitySignals = useMemo(() => {
+    const q = signalSearch.trim().toLowerCase();
+    const list = citySignalsList.filter((s) => {
+      const est = s.estimate || {};
+      if (signalFilter === 'active' && (est.totalEvents || 0) === 0) return false;
+      if (signalFilter === 'calibrated' && est.status !== 'calibrated' && est.status !== 'preliminary') {
+        return false;
+      }
+      if (q && !s.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    return list.sort((a, b) => {
+      const score = (x) =>
+        (x.estimate?.status === 'calibrated' ? 3000 : x.estimate?.status === 'preliminary' ? 2000 : 0) +
+        (x.estimate?.confidence || 0) * 5 +
+        (x.estimate?.totalEvents || 0);
+      const diff = score(b) - score(a);
+      return diff !== 0 ? diff : a.name.localeCompare(b.name, 'ro');
+    });
+  }, [citySignalsList, signalSearch, signalFilter]);
+
+  const focusCitySignalOnMap = (sig) => {
+    setSelectedBusId(null);
+    setSelectedCitySignalId(sig.id);
+    setShowSignalsList(false);
+    postToMap({
+      type: 'FOCUS',
+      target: 'signal',
+      signalId: sig.id,
+      lat: sig.lat,
+      lon: sig.lon,
+    });
+  };
+
   const int1Color =
     sim.int1State?.signalState === 'GREEN'
       ? '#22c55e'
@@ -687,6 +947,17 @@ export default function LiveMapView({
           </View>
 
           <View style={styles.topActions}>
+            <TouchableOpacity
+              style={styles.syncLocalBtn}
+              onPress={() => {
+                setUrlDraft(busSync?.calibratorUrl || '');
+                setSyncModalVisible(true);
+              }}
+            >
+              <Download size={12} color="#38bdf8" style={{ marginRight: 4 }} />
+              <Text style={styles.syncLocalBtnText}>Încarcă local</Text>
+            </TouchableOpacity>
+
             <TouchableOpacity
               style={styles.iconBtn}
               onPress={toggleTheme}
@@ -772,6 +1043,16 @@ export default function LiveMapView({
               {onlyCenterBuses ? `Centru (${visibleBuses.length})` : `Toate (${visibleBuses.length})`}
             </Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.focusPill, showSignalsList && styles.focusPillActive]}
+            onPress={() => setShowSignalsList((v) => !v)}
+          >
+            <List size={11} color={showSignalsList ? '#ffffff' : '#38bdf8'} style={{ marginRight: 4 }} />
+            <Text style={[styles.focusText, showSignalsList && styles.focusTextActive]}>
+              {showSignalsList ? 'Hartă' : `Semafoare (${citySignalsList.length})`}
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {busSync?.fetchError && (
@@ -784,8 +1065,105 @@ export default function LiveMapView({
         )}
       </View>
 
+      {/* Listă căutabilă cu toate celelalte semafoare (fără desen custom) */}
+      {showSignalsList && (
+        <View style={styles.listPanel}>
+          <View style={styles.searchWrap}>
+            <Search size={14} color="#94a3b8" style={{ marginRight: 7 }} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Caută stradă sau intersecție..."
+              placeholderTextColor="#64748b"
+              value={signalSearch}
+              onChangeText={setSignalSearch}
+            />
+            {signalSearch.length > 0 && (
+              <TouchableOpacity onPress={() => setSignalSearch('')}>
+                <X size={14} color="#94a3b8" />
+              </TouchableOpacity>
+            )}
+          </View>
+
+          <View style={styles.filterRow}>
+            {[
+              { id: 'all', label: `Toate (${citySignalsList.length})` },
+              {
+                id: 'active',
+                label: `Cu date (${citySignalsList.filter((s) => (s.estimate?.totalEvents || 0) > 0).length})`,
+              },
+              {
+                id: 'calibrated',
+                label: `Calibrate (${citySignalsList.filter((s) => s.estimate?.bestT).length})`,
+              },
+            ].map((f) => (
+              <TouchableOpacity
+                key={f.id}
+                style={[styles.filterChip, signalFilter === f.id && styles.filterChipActive]}
+                onPress={() => setSignalFilter(f.id)}
+              >
+                <Text
+                  style={[
+                    styles.filterChipText,
+                    signalFilter === f.id && styles.filterChipTextActive,
+                  ]}
+                >
+                  {f.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <FlatList
+            data={filteredCitySignals}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={{ paddingBottom: 16 }}
+            renderItem={({ item }) => {
+              const est = item.estimate || {};
+              const statusColor =
+                est.status === 'calibrated'
+                  ? '#22c55e'
+                  : est.status === 'preliminary'
+                  ? '#38bdf8'
+                  : est.status === 'collecting'
+                  ? '#f59e0b'
+                  : '#64748b';
+              const pillLabel = est.bestT
+                ? `${est.bestT}s • ${est.confidence}%`
+                : est.totalEvents > 0
+                ? `${est.totalEvents} obs`
+                : 'Fără date';
+              return (
+                <TouchableOpacity
+                  style={[
+                    styles.signalRow,
+                    selectedCitySignalId === item.id && styles.signalRowSelected,
+                  ]}
+                  onPress={() => focusCitySignalOnMap(item)}
+                >
+                  <View style={{ flex: 1, paddingRight: 8 }}>
+                    <Text style={styles.signalRowName} numberOfLines={2}>
+                      {item.name}
+                    </Text>
+                    <Text style={styles.signalRowSub}>
+                      {item.isPedestrianOnly ? 'Trecere pietoni • ' : ''}
+                      ▶ {est.counts?.queueRelease || 0} · 🟢 {est.counts?.crossingGreen || 0} · 🔴{' '}
+                      {est.counts?.stoppedRed || 0}
+                    </Text>
+                  </View>
+                  <View style={[styles.signalRowBadge, { borderColor: statusColor }]}>
+                    <Text style={[styles.signalRowBadgeText, { color: statusColor }]}>
+                      {pillLabel}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </View>
+      )}
+
       {/* Harta reală OpenStreetMap / Leaflet */}
-      <View style={styles.mapContainer}>
+      <View style={[styles.mapContainer, showSignalsList && styles.hiddenContainer]}>
         {Platform.OS === 'web' ? (
           <iframe
             ref={iframeRef}
@@ -809,8 +1187,115 @@ export default function LiveMapView({
         )}
       </View>
 
+      {/* Card info semafor din oraș selectat pe hartă (fără desen custom) */}
+      {selectedCitySignal && !showSignalsList && (
+        <View style={styles.cityCard}>
+          <View style={styles.cityCardHead}>
+            <View style={{ flex: 1, paddingRight: 8 }}>
+              <Text style={styles.cityCardTitle} numberOfLines={2}>
+                {selectedCitySignal.name}
+              </Text>
+              <Text style={styles.cityCardSub}>
+                {selectedCitySignal.isPedestrianOnly ? 'Trecere pietoni • ' : ''}
+                {selectedCitySignal.lat.toFixed(5)}, {selectedCitySignal.lon.toFixed(5)}
+              </Text>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              {(selectedCitySignal.estimate?.totalEvents || 0) > 0 && (
+                <TouchableOpacity
+                  style={styles.citySmallBtn}
+                  onPress={() => busSync?.resetCitySignal?.(selectedCitySignal.id)}
+                >
+                  <RotateCcw size={12} color="#94a3b8" />
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity
+                style={styles.citySmallBtn}
+                onPress={() => setSelectedCitySignalId(null)}
+              >
+                <X size={14} color="#38bdf8" />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.cityKpiRow}>
+            <View style={styles.cityKpi}>
+              <Text style={styles.cityKpiLabel}>Ciclu estimat</Text>
+              <Text style={styles.cityKpiVal}>
+                {selectedCitySignal.estimate?.bestT
+                  ? `${selectedCitySignal.estimate.bestT}s`
+                  : '—'}
+              </Text>
+            </View>
+            <View style={styles.cityKpi}>
+              <Text style={styles.cityKpiLabel}>Încredere</Text>
+              <Text style={[styles.cityKpiVal, { color: '#38bdf8' }]}>
+                {selectedCitySignal.estimate?.confidence || 0}%
+              </Text>
+            </View>
+            <View style={styles.cityKpi}>
+              <Text style={styles.cityKpiLabel}>Observații</Text>
+              <Text style={styles.cityKpiVal}>
+                {selectedCitySignal.estimate?.totalEvents || 0}
+              </Text>
+            </View>
+          </View>
+
+          {selectedCitySignal.estimate?.approaches?.length > 0 ? (
+            <View style={styles.cityAppList}>
+              {selectedCitySignal.estimate.approaches.slice(0, 4).map((app) => {
+                const live = selectedCitySignal.estimate?.bestT
+                  ? computeLiveApproachState(
+                      selectedCitySignal.estimate.bestT,
+                      app.greenStartSec,
+                      app.greenDurationSec,
+                      liveNowMs
+                    )
+                  : { state: 'UNKNOWN', remainingSec: null };
+                const stColor =
+                  live.state === 'GREEN'
+                    ? '#22c55e'
+                    : live.state === 'YELLOW'
+                    ? '#f59e0b'
+                    : live.state === 'RED'
+                    ? '#ef4444'
+                    : '#94a3b8';
+                const stLabel =
+                  live.state === 'GREEN'
+                    ? `VERDE ~${live.remainingSec}s`
+                    : live.state === 'YELLOW'
+                    ? `GALBEN ~${live.remainingSec}s`
+                    : live.state === 'RED'
+                    ? `ROȘU ~${live.remainingSec}s`
+                    : 'Colectează';
+                return (
+                  <View key={app.id} style={styles.cityAppRow}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+                      <MapPin size={11} color="#94a3b8" style={{ marginRight: 5 }} />
+                      <Text style={styles.cityAppDir} numberOfLines={1}>
+                        {app.label} ({app.counts?.total || 0})
+                      </Text>
+                    </View>
+                    {app.greenDurationSec !== null && (
+                      <Text style={styles.cityAppDur}>
+                        V {app.greenDurationSec}s · R {app.redDurationSec}s
+                      </Text>
+                    )}
+                    <Text style={[styles.cityAppState, { color: stColor }]}>{stLabel}</Text>
+                  </View>
+                );
+              })}
+            </View>
+          ) : (
+            <Text style={styles.cityEmptyHint}>
+              Se colectează automat treceri ale autobuzelor prin acest semafor (minim 6 evenimente pentru estimarea ciclului T).
+            </Text>
+          )}
+        </View>
+      )}
+
       {/* Card info autobuz selectat pe hartă */}
-      {selectedBus && (
+      {selectedBus && !showSignalsList && (
         <View style={styles.selectedBar}>
           <View style={styles.selectedRoutePill}>
             <Text style={styles.selectedRouteText}>L{selectedBus.route}</Text>
@@ -828,6 +1313,100 @@ export default function LiveMapView({
           </TouchableOpacity>
         </View>
       )}
+
+      {/* Modal Încărcare Locală din Calibrator (Wi-Fi LAN sau JSON) */}
+      <Modal
+        visible={syncModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setSyncModalVisible(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalHead}>
+              <Text style={styles.modalTitle}>Încărcare locală date antrenate</Text>
+              <TouchableOpacity onPress={() => setSyncModalVisible(false)}>
+                <X size={18} color="#94a3b8" />
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView style={{ maxHeight: 420 }}>
+              {busSync?.lastSyncInfo && (
+                <View style={styles.syncInfoBanner}>
+                  <CheckCircle2 size={13} color="#22c55e" style={{ marginRight: 6 }} />
+                  <Text style={styles.syncInfoText}>
+                    Ultima încărcare ({busSync.lastSyncInfo.timeStr}): {busSync.lastSyncInfo.signalsCount} semafoare,{' '}
+                    {busSync.lastSyncInfo.totalEvents} observații.
+                  </Text>
+                </View>
+              )}
+
+              <Text style={styles.modalSectionTitle}>1. Prin Wi-Fi de la laptop (npm run calibrator)</Text>
+              <Text style={styles.modalHint}>
+                Introdu adresa afișată în terminalul calibratorului (ex. http://192.168.1.50:3333):
+              </Text>
+              <TextInput
+                style={styles.modalInput}
+                value={urlDraft}
+                onChangeText={setUrlDraft}
+                placeholder="http://192.168.1.50:3333"
+                placeholderTextColor="#64748b"
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="url"
+              />
+              <TouchableOpacity
+                style={[styles.modalPrimaryBtn, busSync?.syncStatus?.loading && { opacity: 0.6 }]}
+                disabled={Boolean(busSync?.syncStatus?.loading)}
+                onPress={() => busSync?.syncFromLocalCalibrator?.(urlDraft)}
+              >
+                <Download size={14} color="#ffffff" style={{ marginRight: 6 }} />
+                <Text style={styles.modalPrimaryBtnText}>
+                  {busSync?.syncStatus?.loading ? 'Se încarcă...' : 'Încarcă din Calibrator'}
+                </Text>
+              </TouchableOpacity>
+
+              {busSync?.syncStatus?.error && (
+                <View style={styles.syncErrBox}>
+                  <Text style={styles.syncErrText}>{busSync.syncStatus.error}</Text>
+                </View>
+              )}
+              {busSync?.syncStatus?.message && (
+                <View style={styles.syncOkBox}>
+                  <Text style={styles.syncOkText}>{busSync.syncStatus.message}</Text>
+                </View>
+              )}
+
+              <Text style={[styles.modalSectionTitle, { marginTop: 14 }]}>
+                2. Sau lipește JSON din /api/sync-bundle
+              </Text>
+              <Text style={styles.modalHint}>
+                Dacă nu ești pe același Wi-Fi, poți deschide /api/sync-bundle pe laptop și lipi conținutul aici:
+              </Text>
+              <TextInput
+                style={[styles.modalInput, styles.modalTextArea]}
+                value={jsonPasteDraft}
+                onChangeText={setJsonPasteDraft}
+                placeholder='{"eventsBySignal": {...}}'
+                placeholderTextColor="#64748b"
+                multiline
+                autoCapitalize="none"
+                autoCorrect={false}
+              />
+              <TouchableOpacity
+                style={styles.modalSecondaryBtn}
+                onPress={() => {
+                  if (busSync?.importLocalBundleJson?.(jsonPasteDraft)) {
+                    setJsonPasteDraft('');
+                  }
+                }}
+              >
+                <Text style={styles.modalSecondaryBtnText}>Importă JSON lipit</Text>
+              </TouchableOpacity>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -1003,5 +1582,313 @@ const styles = StyleSheet.create({
     color: '#38bdf8',
     fontSize: 12,
     fontWeight: 'bold',
+  },
+  hiddenContainer: {
+    display: 'none',
+  },
+  listPanel: {
+    flex: 1,
+    backgroundColor: '#0c111c',
+    paddingHorizontal: 12,
+    paddingTop: 10,
+  },
+  searchWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#131924',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    marginBottom: 8,
+  },
+  searchInput: {
+    flex: 1,
+    color: '#f8fafc',
+    fontSize: 13,
+    padding: 0,
+  },
+  filterRow: {
+    flexDirection: 'row',
+    gap: 6,
+    marginBottom: 8,
+  },
+  filterChip: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: '#131924',
+    borderWidth: 1,
+    borderColor: '#242c38',
+  },
+  filterChipActive: {
+    backgroundColor: 'rgba(56, 189, 248, 0.16)',
+    borderColor: '#38bdf8',
+  },
+  filterChipText: {
+    color: '#94a3b8',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  filterChipTextActive: {
+    color: '#38bdf8',
+    fontWeight: 'bold',
+  },
+  signalRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#131924',
+    borderWidth: 1,
+    borderColor: '#242c38',
+    borderRadius: 10,
+    padding: 10,
+    marginBottom: 7,
+  },
+  signalRowSelected: {
+    borderColor: '#38bdf8',
+    backgroundColor: '#102235',
+  },
+  signalRowName: {
+    color: '#f8fafc',
+    fontSize: 12.5,
+    fontWeight: '700',
+  },
+  signalRowSub: {
+    color: '#94a3b8',
+    fontSize: 11,
+    marginTop: 3,
+  },
+  signalRowBadge: {
+    borderWidth: 1,
+    borderRadius: 99,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    backgroundColor: '#0f172a',
+  },
+  signalRowBadgeText: {
+    fontSize: 10.5,
+    fontWeight: 'bold',
+  },
+  cityCard: {
+    backgroundColor: '#131924',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#38bdf8',
+  },
+  cityCardHead: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+  },
+  cityCardTitle: {
+    color: '#f8fafc',
+    fontSize: 13.5,
+    fontWeight: 'bold',
+  },
+  cityCardSub: {
+    color: '#94a3b8',
+    fontSize: 10.5,
+    marginTop: 2,
+  },
+  citySmallBtn: {
+    backgroundColor: '#1e293b',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 7,
+    padding: 6,
+  },
+  cityKpiRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  cityKpi: {
+    flex: 1,
+    backgroundColor: '#0f172a',
+    borderWidth: 1,
+    borderColor: '#242c38',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+  },
+  cityKpiLabel: {
+    color: '#94a3b8',
+    fontSize: 10,
+  },
+  cityKpiVal: {
+    color: '#f8fafc',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginTop: 1,
+  },
+  cityAppList: {
+    marginTop: 8,
+    gap: 4,
+  },
+  cityAppRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#0f172a',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    gap: 6,
+  },
+  cityAppDir: {
+    color: '#e2e8f0',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  cityAppDur: {
+    color: '#94a3b8',
+    fontSize: 10.5,
+  },
+  cityAppState: {
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  cityEmptyHint: {
+    color: '#94a3b8',
+    fontSize: 11,
+    marginTop: 8,
+    lineHeight: 15,
+  },
+  syncLocalBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(2, 132, 199, 0.22)',
+    borderWidth: 1,
+    borderColor: '#38bdf8',
+    borderRadius: 7,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+  },
+  syncLocalBtnText: {
+    color: '#7dd3fc',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    justifyContent: 'center',
+    padding: 16,
+  },
+  modalCard: {
+    backgroundColor: '#131924',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#334155',
+    padding: 16,
+  },
+  modalHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  modalTitle: {
+    color: '#f8fafc',
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  modalSectionTitle: {
+    color: '#38bdf8',
+    fontSize: 12.5,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  modalHint: {
+    color: '#94a3b8',
+    fontSize: 11,
+    lineHeight: 15,
+    marginBottom: 8,
+  },
+  modalInput: {
+    backgroundColor: '#0f172a',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 8,
+    color: '#f8fafc',
+    fontSize: 13,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    marginBottom: 8,
+  },
+  modalTextArea: {
+    minHeight: 70,
+    textAlignVertical: 'top',
+    fontSize: 11,
+  },
+  modalPrimaryBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#0284c7',
+    borderRadius: 8,
+    paddingVertical: 10,
+  },
+  modalPrimaryBtnText: {
+    color: '#ffffff',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+  modalSecondaryBtn: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#1e293b',
+    borderWidth: 1,
+    borderColor: '#334155',
+    borderRadius: 8,
+    paddingVertical: 9,
+  },
+  modalSecondaryBtnText: {
+    color: '#e2e8f0',
+    fontSize: 12.5,
+    fontWeight: '600',
+  },
+  syncInfoBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(34, 197, 94, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(34, 197, 94, 0.4)',
+    borderRadius: 8,
+    padding: 8,
+    marginBottom: 10,
+  },
+  syncInfoText: {
+    flex: 1,
+    color: '#bbf7d0',
+    fontSize: 11,
+  },
+  syncErrBox: {
+    marginTop: 8,
+    backgroundColor: 'rgba(239, 68, 68, 0.16)',
+    borderWidth: 1,
+    borderColor: '#ef4444',
+    borderRadius: 7,
+    padding: 8,
+  },
+  syncErrText: {
+    color: '#fca5a5',
+    fontSize: 11,
+  },
+  syncOkBox: {
+    marginTop: 8,
+    backgroundColor: 'rgba(34, 197, 94, 0.16)',
+    borderWidth: 1,
+    borderColor: '#22c55e',
+    borderRadius: 7,
+    padding: 8,
+  },
+  syncOkText: {
+    color: '#86efac',
+    fontSize: 11,
+    fontWeight: '600',
   },
 });

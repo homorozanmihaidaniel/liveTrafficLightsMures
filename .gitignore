@@ -46,3 +46,7 @@ yarn-error.*
 /*.jpeg
 docs/screenshots/
 !assets/**
+
+# Calibrator runtime event log
+calibrator/data/events.ndjson
+calibrator/data/*.tmp

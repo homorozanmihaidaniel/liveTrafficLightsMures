@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "219",
+    "name": "Mureșeni Sat",
+    "lat": 46.526287,
+    "lon": 24.513717
+  },
+  {
+    "id": "615",
+    "name": "Dezrobirii 1",
+    "lat": 46.523397,
+    "lon": 24.519033
+  },
+  {
+    "id": "508",
+    "name": "Record 1",
+    "lat": 46.5219034,
+    "lon": 24.5314716
+  },
+  {
+    "id": "516",
+    "name": "Prodcomplex",
+    "lat": 46.5251824,
+    "lon": 24.5380893
+  },
+  {
+    "id": "514",
+    "name": "Bega",
+    "lat": 46.5238145,
+    "lon": 24.5420086
+  },
+  {
+    "id": "10604",
+    "name": "Vălureni",
+    "lat": 46.5004097,
+    "lon": 24.5431101
+  },
+  {
+    "id": "512",
+    "name": "ITA",
+    "lat": 46.523862,
+    "lon": 24.5477412
+  },
+  {
+    "id": "210001",
+    "name": "Vălureni 1",
+    "lat": 46.5002894,
+    "lon": 24.5432233
+  },
+  {
+    "id": "517",
+    "name": "Budiului",
+    "lat": 46.525156,
+    "lon": 24.549723
+  },
+  {
+    "id": "210002",
+    "name": "Școlii - Vălureni",
+    "lat": 46.5005732,
+    "lon": 24.5409941
+  },
+  {
+    "id": "526",
+    "name": "Olimp",
+    "lat": 46.530172,
+    "lon": 24.555881
+  },
+  {
+    "id": "210003",
+    "name": "Vălureni 2",
+    "lat": 46.5013217,
+    "lon": 24.538395
+  },
+  {
+    "id": "531",
+    "name": "Cosmos",
+    "lat": 46.532637,
+    "lon": 24.558955
+  },
+  {
+    "id": "541",
+    "name": "Avram Iancu",
+    "lat": 46.5361613,
+    "lon": 24.5583782
+  },
+  {
+    "id": "10601",
+    "name": "Str. 8 Martie 1",
+    "lat": 46.5082241,
+    "lon": 24.5321861
+  },
+  {
+    "id": "252",
+    "name": "Grand",
+    "lat": 46.541853,
+    "lon": 24.557777
+  },
+  {
+    "id": "563",
+    "name": "Piața Trandafirilor",
+    "lat": 46.543753,
+    "lon": 24.560285
+  },
+  {
+    "id": "568",
+    "name": "Papiu Ilarian",
+    "lat": 46.5466348,
+    "lon": 24.5693886
+  },
+  {
+    "id": "607",
+    "name": "Mihai Eminescu",
+    "lat": 46.551442,
+    "lon": 24.5750535
+  },
+  {
+    "id": "589",
+    "name": "Clinica ORL",
+    "lat": 46.5542788,
+    "lon": 24.578543
+  },
+  {
+    "id": "249",
+    "name": "SMURD",
+    "lat": 46.559577,
+    "lon": 24.581182
+  },
+  {
+    "id": "597",
+    "name": "Secuilor Martiri",
+    "lat": 46.5578349,
+    "lon": 24.5759225
+  },
+  {
+    "id": "611",
+    "name": "Gara Mică",
+    "lat": 46.5523274,
+    "lon": 24.5669907
+  },
+  {
+    "id": "565",
+    "name": "Piața Teatrului",
+    "lat": 46.5455593,
+    "lon": 24.5620313
+  },
+  {
+    "id": "251",
+    "name": "Hidromix",
+    "lat": 46.5101273,
+    "lon": 24.5261092
+  },
+  {
+    "id": "577",
+    "name": "Cireșului",
+    "lat": 46.5360524,
+    "lon": 24.5583916
+  },
+  {
+    "id": "529",
+    "name": "Dâmbul Pietros",
+    "lat": 46.5318381,
+    "lon": 24.5575976
+  },
+  {
+    "id": "525",
+    "name": "Ciucaș",
+    "lat": 46.528841,
+    "lon": 24.553934
+  },
+  {
+    "id": "518",
+    "name": "Școala Generală 11",
+    "lat": 46.5256064,
+    "lon": 24.5502618
+  },
+  {
+    "id": "510",
+    "name": "Plasmaterm",
+    "lat": 46.5228901,
+    "lon": 24.5457501
+  },
+  {
+    "id": "513",
+    "name": "Autogara Transport Local",
+    "lat": 46.5237219,
+    "lon": 24.5420587
+  },
+  {
+    "id": "515",
+    "name": "Traian Vuia",
+    "lat": 46.5247169,
+    "lon": 24.5369714
+  },
+  {
+    "id": "509",
+    "name": "Record 2",
+    "lat": 46.5219745,
+    "lon": 24.5314595
+  },
+  {
+    "id": "614",
+    "name": "Dezrobirii 2",
+    "lat": 46.523298,
+    "lon": 24.519671
+  },
+  {
+    "id": "535",
+    "name": "Conserve",
+    "lat": 46.5186819,
+    "lon": 24.5250866
+  },
+  {
+    "id": "706",
+    "name": "Surtek",
+    "lat": 46.5270394,
+    "lon": 24.5423023
+  },
+  {
+    "id": "229",
+    "name": "Plopilor",
+    "lat": 46.5646576,
+    "lon": 24.5518242
+  },
+  {
+    "id": "608",
+    "name": "Unirii",
+    "lat": 46.5627738,
+    "lon": 24.5475286
+  },
+  {
+    "id": "521",
+    "name": "Autogara Voiajor 1",
+    "lat": 46.528635,
+    "lon": 24.545796
+  },
+  {
+    "id": "600",
+    "name": "Decebal",
+    "lat": 46.5586298,
+    "lon": 24.5461366
+  },
+  {
+    "id": "592",
+    "name": "Podul Mureș",
+    "lat": 46.556227,
+    "lon": 24.546676
+  },
+  {
+    "id": "590",
+    "name": "Electrica",
+    "lat": 46.550413,
+    "lon": 24.555999
+  },
+  {
+    "id": "574",
+    "name": "Evreilor Martiri",
+    "lat": 46.5481622,
+    "lon": 24.5585203
+  },
+  {
+    "id": "572",
+    "name": "Revoluției",
+    "lat": 46.547999,
+    "lon": 24.5644172
+  },
+  {
+    "id": "610",
+    "name": "Piața Republicii",
+    "lat": 46.552272,
+    "lon": 24.56713
+  },
+  {
+    "id": "596",
+    "name": "22 Decembrie 1989",
+    "lat": 46.557778,
+    "lon": 24.575833
+  },
+  {
+    "id": "601",
+    "name": "Spitalul Județean",
+    "lat": 46.5594173,
+    "lon": 24.5812869
+  },
+  {
+    "id": "528",
+    "name": "Trecătorul",
+    "lat": 46.5309875,
+    "lon": 24.5495617
+  },
+  {
+    "id": "579",
+    "name": "Mocca 1",
+    "lat": 46.5357222,
+    "lon": 24.5553151
+  },
+  {
+    "id": "591",
+    "name": "Parcul Eroilor",
+    "lat": 46.5556954,
+    "lon": 24.5802355
+  },
+  {
+    "id": "587",
+    "name": "Clinica de Oncologie",
+    "lat": 46.5529259,
+    "lon": 24.5768539
+  },
+  {
+    "id": "598",
+    "name": "Braseria Universității",
+    "lat": 46.550726,
+    "lon": 24.573804
+  },
+  {
+    "id": "569",
+    "name": "Nicolae Iorga",
+    "lat": 46.5466367,
+    "lon": 24.569284
+  },
+  {
+    "id": "571",
+    "name": "Evidența Populației",
+    "lat": 46.5474945,
+    "lon": 24.560371
+  },
+  {
+    "id": "551",
+    "name": "Cocoșul de Aur",
+    "lat": 46.5505086,
+    "lon": 24.555999
+  },
+  {
+    "id": "595",
+    "name": "Tisei",
+    "lat": 46.556828,
+    "lon": 24.547454
+  },
+  {
+    "id": "602",
+    "name": "Voinicenilor 1",
+    "lat": 46.559639,
+    "lon": 24.548376
+  },
+  {
+    "id": "606",
+    "name": "Piața Unirii",
+    "lat": 46.5625433,
+    "lon": 24.5478156
+  },
+  {
+    "id": "576",
+    "name": "Mocca 2",
+    "lat": 46.5350838,
+    "lon": 24.5544326
+  },
+  {
+    "id": "527",
+    "name": "Gara CFR",
+    "lat": 46.5306535,
+    "lon": 24.5489931
+  },
+  {
+    "id": "699",
+    "name": "Autogara Voiajor 2",
+    "lat": 46.5275367,
+    "lon": 24.5431352
+  },
+  {
+    "id": "534",
+    "name": "Chimie",
+    "lat": 46.518034,
+    "lon": 24.5235041
+  },
+  {
+    "id": "253",
+    "name": "Drumserv",
+    "lat": 46.5102594,
+    "lon": 24.5258081
+  },
+  {
+    "id": "10607",
+    "name": "Str. 8 Martie 2",
+    "lat": 46.5080795,
+    "lon": 24.5324501
+  },
+  {
+    "id": "210006",
+    "name": "Școlii 1 - Vălureni",
+    "lat": 46.5004915,
+    "lon": 24.5414159
+  },
+  {
+    "id": "658",
+    "name": "Intersecția Bărdeștiului",
+    "lat": 46.59482,
+    "lon": 24.531913
+  },
+  {
+    "id": "288",
+    "name": "Facultativă",
+    "lat": 46.5902884,
+    "lon": 24.535279
+  },
+  {
+    "id": "657",
+    "name": "Denisa 1",
+    "lat": 46.586621,
+    "lon": 24.538221
+  },
+  {
+    "id": "654",
+    "name": "Poligon 1",
+    "lat": 46.5814355,
+    "lon": 24.5421615
+  },
+  {
+    "id": "698",
+    "name": "Mărului",
+    "lat": 46.580302,
+    "lon": 24.542561
+  },
+  {
+    "id": "648",
+    "name": "Nagy Szabó Ferenc 1",
+    "lat": 46.574911,
+    "lon": 24.545002
+  },
+  {
+    "id": "593",
+    "name": "Aleea Carpați 2",
+    "lat": 46.5531574,
+    "lon": 24.5573871
+  },
+  {
+    "id": "638",
+    "name": "Zăgazului",
+    "lat": 46.556433,
+    "lon": 24.565086
+  },
+  {
+    "id": "637",
+    "name": "Lăcrămioarei",
+    "lat": 46.5543065,
+    "lon": 24.5686966
+  },
+  {
+    "id": "586",
+    "name": "Aleea Carpați 1",
+    "lat": 46.5566591,
+    "lon": 24.5635307
+  },
+  {
+    "id": "588",
+    "name": "Darina",
+    "lat": 46.553615,
+    "lon": 24.558182
+  },
+  {
+    "id": "649",
+    "name": "Nagy Szabó Ferenc 2",
+    "lat": 46.575018,
+    "lon": 24.544916
+  },
+  {
+    "id": "655",
+    "name": "Poligon 2",
+    "lat": 46.583922,
+    "lon": 24.54159
+  },
+  {
+    "id": "656",
+    "name": "Denisa 2",
+    "lat": 46.586584,
+    "lon": 24.538136
+  },
+  {
+    "id": "609",
+    "name": "Voinicenilor 2",
+    "lat": 46.5659014,
+    "lon": 24.5479202
+  },
+  {
+    "id": "653",
+    "name": "Mărului 1",
+    "lat": 46.577463,
+    "lon": 24.539981
+  },
+  {
+    "id": "642",
+    "name": "Pomilor 1",
+    "lat": 46.5668603,
+    "lon": 24.5357698
+  },
+  {
+    "id": "640",
+    "name": "Remetea",
+    "lat": 46.562298,
+    "lon": 24.539992
+  },
+  {
+    "id": "700",
+    "name": "Sinaia",
+    "lat": 46.55148,
+    "lon": 24.55682
+  },
+  {
+    "id": "697",
+    "name": "Pomilor 2",
+    "lat": 46.5668732,
+    "lon": 24.5357376
+  },
+  {
+    "id": "651",
+    "name": "Mărului 2",
+    "lat": 46.57747,
+    "lon": 24.54012
+  },
+  {
+    "id": "557",
+    "name": "Policlinica 2",
+    "lat": 46.5394759,
+    "lon": 24.5610711
+  },
+  {
+    "id": "549",
+    "name": "Europa",
+    "lat": 46.5387517,
+    "lon": 24.5702443
+  },
+  {
+    "id": "235",
+    "name": "Bușteni",
+    "lat": 46.5388864,
+    "lon": 24.5749891
+  },
+  {
+    "id": "570",
+    "name": "Bd. 1 Decembrie 1918",
+    "lat": 46.5348171,
+    "lon": 24.5840308
+  },
+  {
+    "id": "564",
+    "name": "Regele Ferdinand",
+    "lat": 46.534246,
+    "lon": 24.591302
+  },
+  {
+    "id": "582",
+    "name": "Solidaritatea",
+    "lat": 46.535571,
+    "lon": 24.595567
+  },
+  {
+    "id": "544",
+    "name": "Dispecerat Livezeni",
+    "lat": 46.539272,
+    "lon": 24.6053396
+  },
+  {
+    "id": "612",
+    "name": "Centrofarm",
+    "lat": 46.53568,
+    "lon": 24.595666
+  },
+  {
+    "id": "267",
+    "name": "Liceul Electromureș",
+    "lat": 46.5339933,
+    "lon": 24.5904708
+  },
+  {
+    "id": "530",
+    "name": "Corina 1",
+    "lat": 46.5332036,
+    "lon": 24.5882392
+  },
+  {
+    "id": "581",
+    "name": "Fortuna",
+    "lat": 46.5354989,
+    "lon": 24.5826495
+  },
+  {
+    "id": "555",
+    "name": "Radio Târgu Mureș",
+    "lat": 46.5390054,
+    "lon": 24.5760499
+  },
+  {
+    "id": "558",
+    "name": "Izvor",
+    "lat": 46.539602,
+    "lon": 24.560406
+  },
+  {
+    "id": "594",
+    "name": "Strandul 1 Mai",
+    "lat": 46.5575416,
+    "lon": 24.5641664
+  },
+  {
+    "id": "707",
+    "name": "Sub Pod",
+    "lat": 46.5529324,
+    "lon": 24.5522225
+  },
+  {
+    "id": "584",
+    "name": "Sala Polivalentă",
+    "lat": 46.549926,
+    "lon": 24.554036
+  },
+  {
+    "id": "566",
+    "name": "Cuza Vodă",
+    "lat": 46.5462382,
+    "lon": 24.5545533
+  },
+  {
+    "id": "561",
+    "name": "Iuliu Maniu",
+    "lat": 46.5410533,
+    "lon": 24.5556068
+  },
+  {
+    "id": "506",
+    "name": "Metro 2",
+    "lat": 46.5152636,
+    "lon": 24.5179787
+  },
+  {
+    "id": "501",
+    "name": "Combinat",
+    "lat": 46.5123933,
+    "lon": 24.5121717
+  },
+  {
+    "id": "502",
+    "name": "European Retail Park",
+    "lat": 46.5115684,
+    "lon": 24.5120195
+  },
+  {
+    "id": "503",
+    "name": "Metro 1",
+    "lat": 46.5152986,
+    "lon": 24.5182604
+  },
+  {
+    "id": "268",
+    "name": "Piața Cardinal Iuliu Hossu",
+    "lat": 46.5411133,
+    "lon": 24.5555297
+  },
+  {
+    "id": "567",
+    "name": "Piața de zi",
+    "lat": 46.5463249,
+    "lon": 24.5545748
+  },
+  {
+    "id": "585",
+    "name": "Matei Corvin",
+    "lat": 46.5497459,
+    "lon": 24.5539539
+  },
+  {
+    "id": "10112",
+    "name": "Dezmembrări - Nazna",
+    "lat": 46.5332658,
+    "lon": 24.4754308
+  },
+  {
+    "id": "10113",
+    "name": "Trandafirilor 2 - Nazna",
+    "lat": 46.5328253,
+    "lon": 24.4789419
+  },
+  {
+    "id": "10114",
+    "name": "Izvorului 2 - Nazna",
+    "lat": 46.532412,
+    "lon": 24.4907436
+  },
+  {
+    "id": "10115",
+    "name": "Nazna 2",
+    "lat": 46.534545,
+    "lon": 24.4983825
+  },
+  {
+    "id": "10116",
+    "name": "Școlii 2 - Nazna",
+    "lat": 46.5371041,
+    "lon": 24.5029208
+  },
+  {
+    "id": "10117",
+    "name": "Liliacului 2 - Nazna",
+    "lat": 46.5405727,
+    "lon": 24.5065713
+  },
+  {
+    "id": "10118",
+    "name": "Luminiș 2 - Sâncraiu de Mureș",
+    "lat": 46.544803,
+    "lon": 24.5149612
+  },
+  {
+    "id": "10119",
+    "name": "Mureșului 2 - Sâncraiu de Mureș",
+    "lat": 46.5471477,
+    "lon": 24.519057
+  },
+  {
+    "id": "10120",
+    "name": "Cooperativei 2 - Sâncraiu de Mureș",
+    "lat": 46.5505271,
+    "lon": 24.52591
+  },
+  {
+    "id": "10121",
+    "name": "Florilor 2 - Sâncraiu de Mureș",
+    "lat": 46.5523144,
+    "lon": 24.5321649
+  },
+  {
+    "id": "10122",
+    "name": "Podeni 2",
+    "lat": 46.553375,
+    "lon": 24.5376635
+  },
+  {
+    "id": "10123",
+    "name": "DSVSA 2",
+    "lat": 46.5549687,
+    "lon": 24.5474964
+  },
+  {
+    "id": "101",
+    "name": "Transport Local",
+    "lat": 46.5238613,
+    "lon": 24.5423603
+  },
+  {
+    "id": "10101",
+    "name": "DSVSA 1",
+    "lat": 46.5546551,
+    "lon": 24.5473999
+  },
+  {
+    "id": "10102",
+    "name": "Podeni 1",
+    "lat": 46.5533981,
+    "lon": 24.5377493
+  },
+  {
+    "id": "10103",
+    "name": "Florilor 1 - Sâncraiu de Mureș",
+    "lat": 46.5523347,
+    "lon": 24.5313764
+  },
+  {
+    "id": "10104",
+    "name": "Cooperativei 1 - Sâncraiu de Mureș",
+    "lat": 46.5503647,
+    "lon": 24.5254138
+  },
+  {
+    "id": "10105",
+    "name": "Mureșului 1 - Sâncraiu de Mureș",
+    "lat": 46.5477278,
+    "lon": 24.519466
+  },
+  {
+    "id": "10106",
+    "name": "Luminiș 1 - Sâncraiu de Mureș",
+    "lat": 46.5448643,
+    "lon": 24.5151215
+  },
+  {
+    "id": "10107",
+    "name": "Liliacului 1 - Nazna",
+    "lat": 46.5400114,
+    "lon": 24.505377
+  },
+  {
+    "id": "10108",
+    "name": "Școlii 1 - Nazna",
+    "lat": 46.5365608,
+    "lon": 24.5019941
+  },
+  {
+    "id": "10109",
+    "name": "Nazna 1",
+    "lat": 46.5346801,
+    "lon": 24.4987258
+  },
+  {
+    "id": "10110",
+    "name": "Izvorului 1 - Nazna",
+    "lat": 46.5327884,
+    "lon": 24.4895339
+  },
+  {
+    "id": "10111",
+    "name": "Trandafirilor 1 - Nazna",
+    "lat": 46.5328267,
+    "lon": 24.4783799
+  },
+  {
+    "id": "232",
+    "name": "Rovinari",
+    "lat": 46.5424582,
+    "lon": 24.5393425
+  },
+  {
+    "id": "239",
+    "name": "Maurer",
+    "lat": 46.5341778,
+    "lon": 24.5432498
+  },
+  {
+    "id": "623",
+    "name": "Nicolae Bălcescu",
+    "lat": 46.5358624,
+    "lon": 24.5474026
+  },
+  {
+    "id": "625",
+    "name": "Gimnaziul Nicolae Bălcescu",
+    "lat": 46.5385562,
+    "lon": 24.5439532
+  },
+  {
+    "id": "630",
+    "name": "Săvinești",
+    "lat": 46.542189,
+    "lon": 24.549261
+  },
+  {
+    "id": "632",
+    "name": "Belșugului",
+    "lat": 46.54382,
+    "lon": 24.552421
+  },
+  {
+    "id": "633",
+    "name": "Pârâului",
+    "lat": 46.543871,
+    "lon": 24.552383
+  },
+  {
+    "id": "627",
+    "name": "Câmpului",
+    "lat": 46.540982,
+    "lon": 24.546987
+  },
+  {
+    "id": "628",
+    "name": "Piața Onești",
+    "lat": 46.5409602,
+    "lon": 24.5443314
+  },
+  {
+    "id": "10308",
+    "name": "Școlii - Cristești",
+    "lat": 46.5059914,
+    "lon": 24.4849205
+  },
+  {
+    "id": "10309",
+    "name": "Florilor 2 - Cristești",
+    "lat": 46.5034068,
+    "lon": 24.4821954
+  },
+  {
+    "id": "10310",
+    "name": "Morii - Cristești",
+    "lat": 46.5003508,
+    "lon": 24.4879903
+  },
+  {
+    "id": "10311",
+    "name": "Cimitirului - Cristești",
+    "lat": 46.5030597,
+    "lon": 24.4934553
+  },
+  {
+    "id": "10312",
+    "name": "Viilor 2 - Cristești",
+    "lat": 46.5055557,
+    "lon": 24.4984657
+  },
+  {
+    "id": "10301",
+    "name": "Viilor 1 - Cristești",
+    "lat": 46.5058363,
+    "lon": 24.4988519
+  },
+  {
+    "id": "10302",
+    "name": "Gării - Cristești",
+    "lat": 46.5030671,
+    "lon": 24.4932729
+  },
+  {
+    "id": "10303",
+    "name": "Florilor 1 - Cristești",
+    "lat": 46.500161,
+    "lon": 24.4871494
+  },
+  {
+    "id": "547",
+    "name": "Pocloș",
+    "lat": 46.5375469,
+    "lon": 24.584472
+  },
+  {
+    "id": "554",
+    "name": "Tudor Vladimirescu",
+    "lat": 46.538916,
+    "lon": 24.586844
+  },
+  {
+    "id": "545",
+    "name": "Piața Diamant 2",
+    "lat": 46.536739,
+    "lon": 24.591216
+  },
+  {
+    "id": "543",
+    "name": "Piața Diamant 1",
+    "lat": 46.537311,
+    "lon": 24.590321
+  },
+  {
+    "id": "550",
+    "name": "Înfrățirii",
+    "lat": 46.5384381,
+    "lon": 24.58435
+  },
+  {
+    "id": "10501",
+    "name": "Orizont 1 - Livezeni",
+    "lat": 46.5446296,
+    "lon": 24.6192294
+  },
+  {
+    "id": "10502",
+    "name": "Lavandei 1 - Livezeni",
+    "lat": 46.5460316,
+    "lon": 24.6259698
+  },
+  {
+    "id": "10503",
+    "name": "Piața Orbán Balázs - Livezeni",
+    "lat": 46.5494148,
+    "lon": 24.6344322
+  },
+  {
+    "id": "10504",
+    "name": "Lavandei 2 - Livezeni",
+    "lat": 46.5463434,
+    "lon": 24.6279573
+  },
+  {
+    "id": "10505",
+    "name": "Orizont 2 - Livezeni",
+    "lat": 46.5445835,
+    "lon": 24.6188325
+  },
+  {
+    "id": "236",
+    "name": "Citadela",
+    "lat": 46.5364824,
+    "lon": 24.5983163
+  },
+  {
+    "id": "10506",
+    "name": "Poienița",
+    "lat": 46.554514,
+    "lon": 24.6686545
+  },
+  {
+    "id": "10507",
+    "name": "Piața Orbán Balázs 2 - Livezeni",
+    "lat": 46.549483,
+    "lon": 24.6340701
+  },
+  {
+    "id": "254",
+    "name": "Calea Sighișoarei 1",
+    "lat": 46.5280783,
+    "lon": 24.560426
+  },
+  {
+    "id": "536",
+    "name": "Panduru eOn",
+    "lat": 46.5336067,
+    "lon": 24.5691231
+  },
+  {
+    "id": "261",
+    "name": "eON",
+    "lat": 46.5331178,
+    "lon": 24.5735504
+  },
+  {
+    "id": "537",
+    "name": "Mari Cristi 2",
+    "lat": 46.5331759,
+    "lon": 24.5796534
+  },
+  {
+    "id": "538",
+    "name": "Corina 2",
+    "lat": 46.5326694,
+    "lon": 24.5898539
+  },
+  {
+    "id": "523",
+    "name": "Shopping City",
+    "lat": 46.5282592,
+    "lon": 24.5967163
+  },
+  {
+    "id": "562",
+    "name": "Pandurilor",
+    "lat": 46.5341464,
+    "lon": 24.58251
+  },
+  {
+    "id": "533",
+    "name": "Mari Cristi 1",
+    "lat": 46.5331298,
+    "lon": 24.5783418
+  },
+  {
+    "id": "540",
+    "name": "Sfânta Ana",
+    "lat": 46.5334028,
+    "lon": 24.572154
+  },
+  {
+    "id": "258",
+    "name": "City MOL",
+    "lat": 46.5335947,
+    "lon": 24.5706251
+  },
+  {
+    "id": "696",
+    "name": "Calea Sighișoarei 2",
+    "lat": 46.5273725,
+    "lon": 24.5597649
+  },
+  {
+    "id": "710",
+    "name": "Budiu Mic",
+    "lat": 46.5142576,
+    "lon": 24.562372
+  },
+  {
+    "id": "511",
+    "name": "Sapientia",
+    "lat": 46.5234269,
+    "lon": 24.598909
+  },
+  {
+    "id": "519",
+    "name": "Dedeman",
+    "lat": 46.526775,
+    "lon": 24.599413
+  },
+  {
+    "id": "520",
+    "name": "Hotel Business",
+    "lat": 46.5265457,
+    "lon": 24.5995474
+  },
+  {
+    "id": "575",
+    "name": "Izvorul Rece",
+    "lat": 46.534853,
+    "lon": 24.565473
+  },
+  {
+    "id": "542",
+    "name": "Predeal 2",
+    "lat": 46.5366667,
+    "lon": 24.5619444
+  },
+  {
+    "id": "546",
+    "name": "Crinului",
+    "lat": 46.537418,
+    "lon": 24.558381
+  },
+  {
+    "id": "260",
+    "name": "Budai Nagy Antal",
+    "lat": 46.5350118,
+    "lon": 24.5657516
+  },
+  {
+    "id": "624",
+    "name": "Libertății",
+    "lat": 46.538554,
+    "lon": 24.543693
+  },
+  {
+    "id": "621",
+    "name": "Fabrica de Zahăr 2",
+    "lat": 46.5319193,
+    "lon": 24.5413461
+  },
+  {
+    "id": "620",
+    "name": "Complexul Transilvania 2",
+    "lat": 46.527033,
+    "lon": 24.533887
+  },
+  {
+    "id": "616",
+    "name": "Ambient 2",
+    "lat": 46.523569,
+    "lon": 24.5262399
+  },
+  {
+    "id": "617",
+    "name": "Ambient 1",
+    "lat": 46.523434,
+    "lon": 24.525926
+  },
+  {
+    "id": "619",
+    "name": "Complexul Transilvania 1",
+    "lat": 46.527432,
+    "lon": 24.535046
+  },
+  {
+    "id": "631",
+    "name": "Ady Endre",
+    "lat": 46.542621,
+    "lon": 24.5393
+  },
+  {
+    "id": "626",
+    "name": "Salcâmilor",
+    "lat": 46.540894,
+    "lon": 24.544358
+  },
+  {
+    "id": "708",
+    "name": "Iuliu Maniu 2",
+    "lat": 46.541381,
+    "lon": 24.555522
+  },
+  {
+    "id": "652",
+    "name": "Cetinei",
+    "lat": 46.579572,
+    "lon": 24.505225
+  },
+  {
+    "id": "647",
+    "name": "Zarandului 2",
+    "lat": 46.574553,
+    "lon": 24.513175
+  },
+  {
+    "id": "645",
+    "name": "Fânațelor",
+    "lat": 46.572691,
+    "lon": 24.519878
+  },
+  {
+    "id": "643",
+    "name": "Ceangăilor",
+    "lat": 46.568048,
+    "lon": 24.529874
+  },
+  {
+    "id": "641",
+    "name": "Remetea Nouă",
+    "lat": 46.563412,
+    "lon": 24.539407
+  },
+  {
+    "id": "639",
+    "name": "Alexandru Ioan Cuza",
+    "lat": 46.558888,
+    "lon": 24.545396
+  },
+  {
+    "id": "644",
+    "name": "Zambilei",
+    "lat": 46.5678598,
+    "lon": 24.5327953
+  },
+  {
+    "id": "646",
+    "name": "Zarandului 1",
+    "lat": 46.5744388,
+    "lon": 24.5135289
+  },
+  {
+    "id": "635",
+    "name": "Bolyai Farkas",
+    "lat": 46.5426593,
+    "lon": 24.5652708
+  },
+  {
+    "id": "636",
+    "name": "Târgului",
+    "lat": 46.545934,
+    "lon": 24.564824
+  },
+  {
+    "id": "634",
+    "name": "Tribunal",
+    "lat": 46.542045,
+    "lon": 24.5655906
+  },
+  {
+    "id": "522",
+    "name": "Belvedere",
+    "lat": 46.527601,
+    "lon": 24.571787
+  },
+  {
+    "id": "10203",
+    "name": "Primăria - Corunca",
+    "lat": 46.5208893,
+    "lon": 24.6173412
+  },
+  {
+    "id": "10202",
+    "name": "Pârâului 2 - Corunca",
+    "lat": 46.518944,
+    "lon": 24.6092516
+  },
+  {
+    "id": "10201",
+    "name": "Pârâului 1 - Corunca",
+    "lat": 46.5189606,
+    "lon": 24.6088815
+  },
+  {
+    "id": "810",
+    "name": "Moldovei 2",
+    "lat": 46.5353329,
+    "lon": 24.5789105
+  },
+  {
+    "id": "820",
+    "name": "Macul Roșu 2",
+    "lat": 46.5354989,
+    "lon": 24.5755014
+  },
+  {
+    "id": "539",
+    "name": "Panduru",
+    "lat": 46.5336206,
+    "lon": 24.570605
+  },
+  {
+    "id": "548",
+    "name": "Petrila",
+    "lat": 46.537982,
+    "lon": 24.558805
+  },
+  {
+    "id": "507",
+    "name": "Predeal",
+    "lat": 46.536667,
+    "lon": 24.561913
+  },
+  {
+    "id": "578",
+    "name": "Macul Roșu 1",
+    "lat": 46.535469,
+    "lon": 24.575611
+  },
+  {
+    "id": "580",
+    "name": "Moldovei 1",
+    "lat": 46.5352443,
+    "lon": 24.5788246
+  },
+  {
+    "id": "10401",
+    "name": "Ostrovului 1",
+    "lat": 46.5639024,
+    "lon": 24.585042
+  },
+  {
+    "id": "10402",
+    "name": "Căpâlna 1 - Sângeorgiu de Mureș",
+    "lat": 46.5666354,
+    "lon": 24.5895803
+  },
+  {
+    "id": "10403",
+    "name": "Primăria - Sângeorgiu de Mureș",
+    "lat": 46.5722926,
+    "lon": 24.5978737
+  },
+  {
+    "id": "10404",
+    "name": "Deal - Sângeorgiu de Mureș",
+    "lat": 46.5758548,
+    "lon": 24.6043056
+  },
+  {
+    "id": "10405",
+    "name": "Biserica Ortodoxă - Sângeorgiu de Mureș",
+    "lat": 46.5802943,
+    "lon": 24.607771
+  },
+  {
+    "id": "10406",
+    "name": "Băile Sărate 1 - Sângeorgiu de Mureș",
+    "lat": 46.5823923,
+    "lon": 24.6107
+  },
+  {
+    "id": "10407",
+    "name": "Atiservice 1 - Sângeorgiu de Mureș",
+    "lat": 46.5871666,
+    "lon": 24.6171601
+  },
+  {
+    "id": "10408",
+    "name": "Bradului - Sângeorgiu de Mureș",
+    "lat": 46.5901861,
+    "lon": 24.6213001
+  },
+  {
+    "id": "10409",
+    "name": "OMV - Sângeorgiu de Mureș",
+    "lat": 46.5917095,
+    "lon": 24.6233989
+  },
+  {
+    "id": "10410",
+    "name": "Magnolia - Sângeorgiu de Mureș",
+    "lat": 46.5907234,
+    "lon": 24.6219914
+  },
+  {
+    "id": "10411",
+    "name": "Atiservice 2 - Sângeorgiu de Mureș",
+    "lat": 46.5846487,
+    "lon": 24.6137208
+  },
+  {
+    "id": "10412",
+    "name": "Băile Sărate 2 - Sângeorgiu de Mureș",
+    "lat": 46.582083,
+    "lon": 24.6102387
+  },
+  {
+    "id": "10413",
+    "name": "Subdeal - Sângeorgiu de Mureș",
+    "lat": 46.5800074,
+    "lon": 24.6073127
+  },
+  {
+    "id": "10414",
+    "name": "Deal 2 - Sângeorgiu de Mureș",
+    "lat": 46.5758235,
+    "lon": 24.6040133
+  },
+  {
+    "id": "10415",
+    "name": "Grădinița - Sângeorgiu de Mureș",
+    "lat": 46.5713412,
+    "lon": 24.5967257
+  },
+  {
+    "id": "10416",
+    "name": "Căpâlna 2 - Sângeorgiu de Mureș",
+    "lat": 46.5666142,
+    "lon": 24.5895045
+  },
+  {
+    "id": "10417",
+    "name": "Ostrovului 2",
+    "lat": 46.5643238,
+    "lon": 24.5856602
+  },
+  {
+    "id": "10304",
+    "name": "Cooperativei 1 - Cristești",
+    "lat": 46.5035212,
+    "lon": 24.4807523
+  },
+  {
+    "id": "10305",
+    "name": "Gostatului - Cristești",
+    "lat": 46.5026166,
+    "lon": 24.4738537
+  },
+  {
+    "id": "10306",
+    "name": "Strada Mică - Cristești",
+    "lat": 46.5040566,
+    "lon": 24.474425
+  },
+  {
+    "id": "10307",
+    "name": "Bisericii - Cristești",
+    "lat": 46.5071175,
+    "lon": 24.4804761
+  }
+]

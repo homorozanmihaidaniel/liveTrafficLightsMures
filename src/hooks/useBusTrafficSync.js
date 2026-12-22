@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AppState, Platform } from 'react-native';
 import { LIVE_BUSES_URL } from '../data/busStops';
+import { CITY_SIGNALS, CITY_GTFS_STOPS } from '../data/citySignals';
 import { Storage } from '../utils/storage';
 import {
   BUS_STATUS,
@@ -10,6 +11,10 @@ import {
   recordBusObservation,
   getBestOffsetEstimate,
 } from '../utils/busTrafficInference';
+import {
+  detectCityBusEventsForBus,
+  estimateCitySignalTimings,
+} from '../utils/cityCycleEstimator';
 
 const POLL_INTERVAL_MS = 3000;
 const FETCH_TIMEOUT_MS = 8000;
@@ -42,6 +47,21 @@ export function useBusTrafficSync(sim) {
   const [estimateInt2State, setEstimateInt2State] = useState(EMPTY_ESTIMATE);
   const [recentEvents, setRecentEvents] = useState([]);
   const [lastAutoApplyInfo, setLastAutoApplyInfo] = useState({ int1: null, int2: null });
+  const [citySignals, setCitySignals] = useState(() =>
+    CITY_SIGNALS.map((sig) => ({
+      ...sig,
+      estimate: estimateCitySignalTimings(sig, [], Date.now()),
+    }))
+  );
+  const [calibratorUrl, setCalibratorUrlState] = useState(() =>
+    Platform.OS === 'web' ? 'http://localhost:3333' : ''
+  );
+  const [lastSyncInfo, setLastSyncInfo] = useState(null);
+  const [syncStatus, setSyncStatus] = useState({
+    loading: false,
+    error: null,
+    message: null,
+  });
 
   const phaseKey1 = `${sim.int1Phases.join(',')}_${sim.int1Yellow}`;
   const phaseKey2 = `${sim.int2Phases.join(',')}_${sim.int2Yellow}`;
@@ -64,8 +84,35 @@ export function useBusTrafficSync(sim) {
   const lastAutoApplyMsRef = useRef({ int1: 0, int2: 0 });
   const redStreakMapRef = useRef(new Map());
   const isFetchingRef = useRef(false);
+  const cityStopEpisodeRef = useRef(new Map());
+  const cityCooldownRef = useRef(new Map());
+  const cityEventsBySignalRef = useRef(new Map());
+  const cityEstimatesRef = useRef(new Map());
+  const cityDirtyRef = useRef(false);
+  const lastCitySaveMsRef = useRef(0);
 
-  // Încărcăm preferința de auto-sync din AsyncStorage
+  const buildCitySignalsSnapshot = useCallback((nowMs, dirtySet = null) => {
+    let anyChanged = false;
+    const nextList = CITY_SIGNALS.map((sig) => {
+      const evs = cityEventsBySignalRef.current.get(sig.id) || [];
+      const prevEst = cityEstimatesRef.current.get(sig.id);
+      const shouldRecompute =
+        !prevEst ||
+        (dirtySet && dirtySet.has(sig.id)) ||
+        (evs.length >= 6 && nowMs - prevEst.computedAtMs >= 20000);
+
+      let est = prevEst;
+      if (shouldRecompute) {
+        est = estimateCitySignalTimings(sig, evs, nowMs);
+        cityEstimatesRef.current.set(sig.id, est);
+        anyChanged = true;
+      }
+      return { ...sig, estimate: est };
+    });
+    return { nextList, anyChanged };
+  }, []);
+
+  // Încărcăm preferința de auto-sync și evenimentele salvate pentru semafoarele din oraș
   useEffect(() => {
     let mounted = true;
     Storage.getItem(Storage.KEYS.BUS_AUTO_SYNC, true).then((saved) => {
@@ -73,10 +120,33 @@ export function useBusTrafficSync(sim) {
         setAutoSyncEnabledState(saved);
       }
     });
+    Storage.getItem(Storage.KEYS.CALIBRATOR_URL, null).then((savedUrl) => {
+      if (mounted && typeof savedUrl === 'string' && savedUrl.trim()) {
+        setCalibratorUrlState(savedUrl.trim());
+      }
+    });
+    Storage.getItem(Storage.KEYS.LAST_CALIBRATOR_SYNC, null).then((savedSync) => {
+      if (mounted && savedSync && typeof savedSync === 'object') {
+        setLastSyncInfo(savedSync);
+      }
+    });
+    Storage.getItem(Storage.KEYS.CITY_SIGNAL_EVENTS, null).then((savedMap) => {
+      if (!mounted || !savedMap || typeof savedMap !== 'object') return;
+      const nowMs = Date.now();
+      const cutoff = nowMs - 6 * 3600 * 1000;
+      const map = cityEventsBySignalRef.current;
+      for (const [sigId, arr] of Object.entries(savedMap)) {
+        if (!Array.isArray(arr)) continue;
+        const fresh = arr.filter((e) => e && typeof e.tsMs === 'number' && e.tsMs >= cutoff).slice(-250);
+        if (fresh.length > 0) map.set(sigId, fresh);
+      }
+      const { nextList } = buildCitySignalsSnapshot(nowMs, new Set(map.keys()));
+      setCitySignals(nextList);
+    });
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [buildCitySignalsSnapshot]);
 
   const setAutoSyncEnabled = useCallback((val) => {
     setAutoSyncEnabledState(val);
@@ -276,6 +346,7 @@ export function useBusTrafficSync(sim) {
           const lastFix = arr[arr.length - 1];
           if (!lastFix || nowMs - lastFix.observedAtMs > STALE_BUS_MS) {
             histMap.delete(vid);
+            cityStopEpisodeRef.current.delete(vid);
           }
         }
       }
@@ -297,13 +368,38 @@ export function useBusTrafficSync(sim) {
         }
       }
 
-      // Construim lista completă a tuturor autobuzelor din oraș pentru harta reală
+      // Construim lista completă a tuturor autobuzelor din oraș și colectăm evenimente pentru toate semafoarele
       const allBuses = [];
+      const dirtyCitySignals = new Set();
+      const cutoffCityMs = nowMs - 6 * 3600 * 1000;
+
       for (const arr of histMap.values()) {
         if (!arr || arr.length === 0) continue;
         const curr = arr[arr.length - 1];
         const prev = arr.length >= 2 ? arr[arr.length - 2] : curr;
         const kin = computeKinematics(arr);
+
+        const cityEvents = detectCityBusEventsForBus({
+          vid: curr.vehicleId,
+          history: arr,
+          kin,
+          signals: CITY_SIGNALS,
+          stops: CITY_GTFS_STOPS,
+          stopEpisodeMap: cityStopEpisodeRef.current,
+          cooldownMap: cityCooldownRef.current,
+        });
+        for (const cev of cityEvents) {
+          let list = cityEventsBySignalRef.current.get(cev.signalId);
+          if (!list) {
+            list = [];
+            cityEventsBySignalRef.current.set(cev.signalId, list);
+          }
+          list.push(cev);
+          if (list.length > 250) list.shift();
+          dirtyCitySignals.add(cev.signalId);
+          cityDirtyRef.current = true;
+        }
+
         const a1 = nearMap1.get(curr.vehicleId);
         const a2 = nearMap2.get(curr.vehicleId);
         const priorityAnalysis =
@@ -381,6 +477,22 @@ export function useBusTrafficSync(sim) {
       setLastFetchMs(nowMs);
       setFetchError(null);
 
+      const citySnap = buildCitySignalsSnapshot(nowMs, dirtyCitySignals);
+      if (citySnap.anyChanged) {
+        setCitySignals(citySnap.nextList);
+      }
+
+      if (cityDirtyRef.current && nowMs - lastCitySaveMsRef.current >= 20000) {
+        lastCitySaveMsRef.current = nowMs;
+        cityDirtyRef.current = false;
+        const obj = {};
+        for (const [sigId, evArr] of cityEventsBySignalRef.current.entries()) {
+          const fresh = evArr.filter((e) => e.tsMs >= cutoffCityMs).slice(-250);
+          if (fresh.length > 0) obj[sigId] = fresh;
+        }
+        Storage.setItem(Storage.KEYS.CITY_SIGNAL_EVENTS, obj);
+      }
+
       const combinedLogs = [...res1.newLogs, ...res2.newLogs];
       if (combinedLogs.length > 0) {
         setRecentEvents((prev) => [...combinedLogs, ...prev].slice(0, MAX_RECENT_EVENTS));
@@ -401,7 +513,7 @@ export function useBusTrafficSync(sim) {
       isFetchingRef.current = false;
       setIsPolling(false);
     }
-  }, [ensureEstimator, processIntersection]);
+  }, [ensureEstimator, processIntersection, buildCitySignalsSnapshot]);
 
   useEffect(() => {
     let intervalId = null;
@@ -493,6 +605,168 @@ export function useBusTrafficSync(sim) {
     setRecentEvents((prev) => prev.filter((e) => e.intId !== intId));
   }, []);
 
+  const resetCitySignal = useCallback(
+    (signalId) => {
+      cityEventsBySignalRef.current.delete(signalId);
+      cityEstimatesRef.current.delete(signalId);
+      const nowMs = Date.now();
+      const { nextList } = buildCitySignalsSnapshot(nowMs, new Set([signalId]));
+      setCitySignals(nextList);
+
+      const obj = {};
+      for (const [id, evArr] of cityEventsBySignalRef.current.entries()) {
+        if (evArr.length > 0) obj[id] = evArr;
+      }
+      Storage.setItem(Storage.KEYS.CITY_SIGNAL_EVENTS, obj);
+    },
+    [buildCitySignalsSnapshot]
+  );
+
+  const setCalibratorUrl = useCallback((url) => {
+    setCalibratorUrlState(url);
+    Storage.setItem(Storage.KEYS.CALIBRATOR_URL, url);
+  }, []);
+
+  const mergeImportedBundle = useCallback(
+    (bundle) => {
+      if (!bundle || typeof bundle !== 'object' || !bundle.eventsBySignal) {
+        throw new Error('Format JSON invalid (lipsește eventsBySignal).');
+      }
+      const nowMs = Date.now();
+      const cutoff = nowMs - 6 * 3600 * 1000;
+      const validIds = new Set(CITY_SIGNALS.map((s) => s.id));
+      const dirty = new Set();
+      let importedEvents = 0;
+
+      for (const [sigId, incomingArr] of Object.entries(bundle.eventsBySignal)) {
+        if (!validIds.has(sigId) || !Array.isArray(incomingArr)) continue;
+        const existing = cityEventsBySignalRef.current.get(sigId) || [];
+        const seen = new Set(
+          existing.map((e) => `${e.tsMs}|${e.type}|${e.headingDeg}|${e.route || ''}`)
+        );
+        const merged = existing.filter((e) => e && typeof e.tsMs === 'number' && e.tsMs >= cutoff);
+
+        for (const ev of incomingArr) {
+          if (!ev || typeof ev.tsMs !== 'number' || ev.tsMs < cutoff) continue;
+          const key = `${ev.tsMs}|${ev.type}|${ev.headingDeg}|${ev.route || ''}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          merged.push(ev);
+          importedEvents++;
+        }
+
+        merged.sort((a, b) => a.tsMs - b.tsMs);
+        const trimmed = merged.slice(-250);
+        if (trimmed.length > 0) {
+          cityEventsBySignalRef.current.set(sigId, trimmed);
+          dirty.add(sigId);
+        }
+      }
+
+      const { nextList } = buildCitySignalsSnapshot(nowMs, dirty);
+      setCitySignals(nextList);
+
+      const obj = {};
+      let activeSignalsCount = 0;
+      let totalStoredEvents = 0;
+      for (const [id, evArr] of cityEventsBySignalRef.current.entries()) {
+        if (evArr.length > 0) {
+          obj[id] = evArr;
+          activeSignalsCount++;
+          totalStoredEvents += evArr.length;
+        }
+      }
+      Storage.setItem(Storage.KEYS.CITY_SIGNAL_EVENTS, obj);
+
+      const info = {
+        timeStr: new Date(nowMs).toLocaleTimeString('ro-RO', { hour12: false }),
+        signalsCount: activeSignalsCount,
+        totalEvents: totalStoredEvents,
+        addedEvents: importedEvents,
+      };
+      setLastSyncInfo(info);
+      Storage.setItem(Storage.KEYS.LAST_CALIBRATOR_SYNC, info);
+      return info;
+    },
+    [buildCitySignalsSnapshot]
+  );
+
+  const syncFromLocalCalibrator = useCallback(
+    async (overrideUrl) => {
+      const rawUrl = String(overrideUrl ?? calibratorUrl ?? '').trim();
+      if (!rawUrl) {
+        setSyncStatus({
+          loading: false,
+          error: 'Introdu adresa IP a laptopului (ex. http://192.168.1.50:3333).',
+          message: null,
+        });
+        return false;
+      }
+
+      let base = rawUrl.replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(base)) {
+        base = `http://${base}`;
+      }
+      setCalibratorUrl(base);
+      setSyncStatus({ loading: true, error: null, message: null });
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const resp = await fetch(`${base}/api/sync-bundle?windowHours=6`, {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        if (!resp.ok) {
+          throw new Error(`Serverul a răspuns HTTP ${resp.status}`);
+        }
+        const json = await resp.json();
+        const info = mergeImportedBundle(json);
+        setSyncStatus({
+          loading: false,
+          error: null,
+          message: `Încărcate ${info.signalsCount} semafoare (${info.totalEvents} obs, +${info.addedEvents} noi).`,
+        });
+        return true;
+      } catch (err) {
+        const msg =
+          err?.name === 'AbortError'
+            ? 'Timeout: nu mă pot conecta la calibrator. Verifică Wi-Fi și portul 3333.'
+            : `Conexiune eșuată: ${err?.message || err}`;
+        setSyncStatus({ loading: false, error: msg, message: null });
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    [calibratorUrl, setCalibratorUrl, mergeImportedBundle]
+  );
+
+  const importLocalBundleJson = useCallback(
+    (jsonText) => {
+      try {
+        const parsed = JSON.parse(String(jsonText || '').trim());
+        const info = mergeImportedBundle(parsed);
+        setSyncStatus({
+          loading: false,
+          error: null,
+          message: `Import JSON reușit: ${info.signalsCount} semafoare (${info.totalEvents} obs).`,
+        });
+        return true;
+      } catch (err) {
+        setSyncStatus({
+          loading: false,
+          error: `JSON invalid: ${err?.message || err}`,
+          message: null,
+        });
+        return false;
+      }
+    },
+    [mergeImportedBundle]
+  );
+
   return {
     autoSyncEnabled,
     setAutoSyncEnabled,
@@ -507,8 +781,16 @@ export function useBusTrafficSync(sim) {
     estimateInt2,
     recentEvents,
     lastAutoApplyInfo,
+    citySignals,
+    calibratorUrl,
+    setCalibratorUrl,
+    lastSyncInfo,
+    syncStatus,
     forceRefreshNow: fetchAndProcess,
     applyManualBusEstimate,
     resetBusEstimator,
+    resetCitySignal,
+    syncFromLocalCalibrator,
+    importLocalBundleJson,
   };
 }
